@@ -453,6 +453,24 @@ const G={running:false,time:TURN,score:0,combo:0,paz:100,cust:[],spawnT:1,mariT:
 function ORD(){return ITEMS.map((_,i)=>i).filter(i=>(ITEMS[i].t||1)<=G.turn)}
 try{G.best=+localStorage.getItem('tabMenomatedBest')||0}catch(e){}
 
+/* voce sintetica (compatibile iPhone: sblocco al tocco, voce italiana esplicita, niente cancel immediato) */
+let itVoice=null,spUnlocked=false,voicesLoaded=false;
+function pickVoice(){try{const v=speechSynthesis.getVoices();if(v&&v.length){voicesLoaded=true;itVoice=v.find(x=>/^it[-_]/i.test(x.lang))||null}}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function unlockSpeech(){
+  if(spUnlocked||!('speechSynthesis' in window))return;
+  spUnlocked=true;
+  try{const u=new SpeechSynthesisUtterance('.');u.volume=.01;u.lang='it-IT';speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}
+}
+['click','touchend','keydown'].forEach(ev=>document.addEventListener(ev,unlockSpeech,true));
+function speakIt(text,pitch,rate){
+  if(muted||!('speechSynthesis' in window))return;
+  try{
+    const ss=window.speechSynthesis;
+    const go=()=>{const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';if(!itVoice)pickVoice();if(itVoice)u.voice=itVoice;u.pitch=pitch||1;u.rate=rate||.9;u.volume=1;try{ss.resume()}catch(e){}ss.speak(u)};
+    if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,150)}else go();
+  }catch(e){}
+}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 /* audio */
 let ac=null,muted=false;
@@ -603,7 +621,7 @@ function gSay(){
   $('floats').appendChild(b);setTimeout(()=>b.remove(),2600);
   gio.classList.remove('shake');void gio.offsetWidth;gio.classList.add('shake');
   beep(520,.1,'square',.05);beep(390,.2,'square',.05,.1);
-  if(!muted){try{const u=new SpeechSynthesisUtterance('Ma come si permette?');u.lang='it-IT';u.pitch=1.35;u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+  speakIt('Ma come si permette?',1.35,.95);
 }
 
 /* Giovanni urla */
@@ -616,11 +634,11 @@ function gShout(c,text,voice,cls,pitch){
   sh.style.left=Math.min(s.width-w/2-6,Math.max(w/2+6,r.left-s.left+r.width/2))+'px';
   setTimeout(()=>sh.remove(),1900);
   beep(150,.35,'sawtooth',.06);
-  if(!muted){try{const u=new SpeechSynthesisUtterance(voice);u.lang='it-IT';u.pitch=pitch||.55;u.rate=.7;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+  speakIt(voice,pitch||.55,.7);
 }
 
 /* calcio di Mariella */
-function shoutVoice(){if(muted)return;try{const u=new SpeechSynthesisUtterance('Zingaraaaa!');u.lang='it-IT';u.pitch=1.7;u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function shoutVoice(){speakIt('Zingaraaaa!',1.7,.8)}
 function kick(c){
   c.kicked=true;c.tag.textContent='MARIELLA 😡';
   const s=stage.getBoundingClientRect(),r=c.el.getBoundingClientRect(),g=gio.getBoundingClientRect();
@@ -739,8 +757,15 @@ function intro(){
   <div class="rule" style="border-left:5px solid #d32f2f">🧒 Se arriva un <b>MINORENNE</b> che chiede le sigarette <b>non servirlo</b>: premi <b>CACCIA VIA</b> entro <b>8 secondi</b>. Altrimenti compare «RESPONSIBLE» e arrivano i <b>Carabinieri</b>, che fanno crollare la pazienza di Giorgia.</div>
   <p>Ogni tanto, a sorpresa, Giorgia perde le staffe: «MA COME SI PERMETTE?».</p>
   <p>Ogni turno dura <b>${TURN} secondi</b>. Se lo superi inizia il turno dopo, con più richieste per tutti.${G.best?`<br>Record: <b>${G.best}</b> punti`:''}</p>
-  <button class="btn" id="go">Apri il turno</button>`;
-  $('go').onclick=()=>start(false);ov.classList.remove('hide');
+  <button class="btn" id="go">Apri il turno</button>
+  <div style="margin-top:10px"><button class="btn" id="vt" style="background:#7b5ea7;border-bottom-color:#5a4380;font-size:15px;padding:6px 16px;margin:0">🔊 Prova la voce</button><p id="vstat" style="font-size:12px;margin:6px 0 0;color:#6b5a45"></p></div>`;
+  $('go').onclick=()=>start(false);
+  $('vt').onclick=()=>{
+    unlockSpeech();pickVoice();
+    if(!('speechSynthesis' in window)){$('vstat').textContent='Questo browser non supporta la voce sintetica: resta solo il testo a schermo.';return}
+    speakIt('Ma come si permette?',1.35,.95);
+    $('vstat').textContent=itVoice?'Se non senti nulla: alza il volume multimediale del telefono.':'Non trovo una voce italiana. Su iPhone: Impostazioni → Accessibilità → Contenuti letti → Voci → Italiano. Poi riapri il gioco.';
+  };ov.classList.remove('hide');
 }
 function start(cont){
   if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}

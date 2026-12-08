@@ -56,6 +56,10 @@ Il numero di prodotti **varia a ogni cliente**: i clienti normali chiedono da 1 
 
 Il gioco è pensato anche per il touch: in verticale mostra 3 posti alla cassa, scaffale a 4 colonne con pulsanti grandi, e in orizzontale tutto in una schermata. Quando arrivano Mariella o Giovanni non compaiono messaggi di malus a schermo: restano solo l'effetto, il cartellino con il conto alla rovescia e l'etichetta del malus attivo sotto la scena. Sui telefoni che lo supportano c'è anche una breve vibrazione.
 
+## Voce sintetica
+
+Le frasi urlate dai personaggi usano la sintesi vocale del browser (Web Speech API). Sull'iPhone la voce parte solo dopo un tocco dell'utente e serve una voce italiana installata (Impostazioni → Accessibilità → Contenuti letti → Voci → Italiano). Nella schermata iniziale c'è il pulsante «Prova la voce» che sblocca l'audio e verifica se la voce italiana c'è. Se non si sente nulla controlla il volume multimediale del telefono.
+
 ## Avvio in locale
 
 Basta aprire `index.html` nel browser. Nessuna installazione.
