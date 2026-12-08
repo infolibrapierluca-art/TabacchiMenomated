@@ -23,6 +23,10 @@ Gioco arcade a tempo in HTML/CSS/JavaScript, senza dipendenze: Giorgia Menomated
 - A intervalli del tutto casuali Giorgia perde le staffe e dice: «MA COME SI PERMETTE?» (fumetto, suono e voce del browser, se disponibile).
 - Ogni turno dura **90 secondi**. Il record è salvato nel browser (`localStorage`).
 
+## Cliente speciale
+
+Ogni tanto entra **CICCIOLEOTTA** (testa pelata, barba nera, baffi sottili, occhiali neri tondi, felpa panna con cappuccio, jeans larghi, scarpe bianche). Ordina come un cliente normale ma ha un po' più pazienza: servilo per ottenere +60 punti e +3 di pazienza, altrimenti se ne va (−12). Quando entra urla «CCCCCCCIAOOOOOOO». Non porta malus.
+
 ## Turni
 
 Se Giorgia supera il turno (pazienza sopra zero allo scadere dei 90 secondi) inizia il turno successivo: punteggio mantenuto, un po' di pazienza recuperata, clienti più numerosi e più veloci, ordini con più prodotti (fino a 4). Se la pazienza arriva a zero si riparte dal turno 1.
