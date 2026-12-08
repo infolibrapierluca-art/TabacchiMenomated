@@ -54,6 +54,27 @@ button{font-family:inherit}
 .cust.mari .tag,.cust.gio .tag{display:block}
 .cust.gio .tag{background:#1d3a8a}
 .cust.cic .tag{display:block;background:#5b4a30}
+.cust.benz .tag{display:block;background:#555e68}
+.cust.benz{cursor:pointer}
+.cust.minor .tag{display:block;background:#d32f2f}
+.cust.minor .bubble{border-color:#d32f2f;background:#fff1f0}
+.bubble .say.gm{color:#d32f2f}
+.item.x{background:#ffe0e0;border-bottom-color:#d32f2f}
+.item.x.alert{animation:pulse .5s infinite alternate}
+.shelf.dense .item{font-size:9px}.shelf.dense .item svg{width:28px}
+.resp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-6deg);z-index:12;font-weight:700;font-size:clamp(44px,13vw,130px);color:#fff;-webkit-text-stroke:5px #c0150f;paint-order:stroke fill;text-shadow:0 6px 0 #7a0c08;white-space:nowrap;animation:resp 2.6s forwards;pointer-events:none}
+@keyframes resp{0%{transform:translate(-50%,-50%) rotate(-6deg) scale(3);opacity:0}15%{transform:translate(-50%,-50%) rotate(-6deg) scale(1);opacity:1}80%{transform:translate(-50%,-50%) rotate(-6deg) scale(1.04);opacity:1}100%{transform:translate(-50%,-50%) rotate(-6deg) scale(1.1);opacity:0}}
+.police{position:absolute;left:20%;bottom:4%;z-index:6;display:flex;gap:4px;align-items:flex-end;animation:copin .5s ease-out}
+.police svg{width:clamp(56px,13vw,110px);height:auto;display:block}
+.pbub{position:absolute;bottom:100%;left:0;background:#fff;border:3px solid #10204a;border-radius:10px;font-weight:700;font-size:clamp(10px,2.4vw,15px);padding:1px 8px;white-space:nowrap}
+@keyframes copin{from{transform:translateX(-140px);opacity:0}to{transform:none;opacity:1}}
+.siren .stage::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;animation:sirenflash .35s infinite alternate}
+@keyframes sirenflash{from{background:rgba(0,90,255,.28)}to{background:rgba(255,0,0,.28)}}
+.cust.benz .bubble{border-color:#2f6b2f;background:#effaee}
+.bubble .say.gb{color:#2f6b2f}
+.item.b{background:#e1f3df;border-bottom-color:#2f8a3a}
+.item.b.alert{animation:pulse .6s infinite alternate}
+.shout.gray{-webkit-text-stroke-color:#444c55;text-shadow:0 3px 0 #22272c}
 .cust.gio .bubble{border-color:#1d3a8a;background:#eef3ff}
 .tag{display:none;position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:#d90f1f;color:#fff;font-weight:700;font-size:11px;padding:1px 8px;border-radius:99px;white-space:nowrap}
 .bubble{position:absolute;left:50%;bottom:98%;transform:translateX(-50%);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px 6px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:44px;z-index:2}
@@ -182,7 +203,7 @@ button{font-family:inherit}
 .item.t{border-bottom-color:#6b8fc4}.item.c{border-bottom-color:#e98fb6}
 .item.m{background:#fff0a8;border-bottom-color:#d9a400}
 .item.g{background:#dfe8ff;border-bottom-color:#1d3a8a}
-.item.g span:last-child,.item.m span:last-child{font-size:9px;word-break:break-all;line-height:1.05;text-align:center}
+.item.g span:last-child,.item.m span:last-child,.item.b span:last-child,.item.x span:last-child{font-size:9px;word-break:break-all;line-height:1.05;text-align:center}
 .item.g.alert{animation:pulse .6s infinite alternate}
 .item.m.alert{animation:pulse .6s infinite alternate}
 @keyframes pulse{to{transform:scale(1.07)}}
@@ -227,12 +248,16 @@ const ITEMS=[
  {id:'miliaddario',name:'MILIADDARIO',cat:'m',t:3},
  {id:'tannicchiaisess',name:'TANNICCHIAISESS',cat:'g',t:3},
  {id:'ventippper',name:'VENTIPPPER',cat:'m',t:4},
- {id:'ncafeee',name:'NCAFEEE',cat:'g',t:4}
+ {id:'ncafeee',name:'NCAFEEE',cat:'g',t:4},
+ {id:'cambio',name:'CAMBIO SOLDI',cat:'b'},
+ {id:'caccia',name:'CACCIA VIA',cat:'x'}
 ];
 const MARI_X=['faiscopa','miliaddario','ventippper'];
 const GIO_X=['gommichiddibblu','tannicchiaisess','ncafeee'];
 const REG=ITEMS.slice(0,6).map(i=>i.id);
 const ICON={
+caccia:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#fff" stroke="#d32f2f" stroke-width="5"/><text x="24" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#2b1d14" font-family="Fredoka,sans-serif">18</text><path d="M11 37L37 11" stroke="#d32f2f" stroke-width="5" stroke-linecap="round"/></svg>',
+cambio:'<svg viewBox="0 0 48 48"><rect x="4" y="10" width="30" height="19" rx="2" fill="#7ec27e" stroke="#2f6b2f" stroke-width="2"/><circle cx="19" cy="19.500" r="5.500" fill="#cdeccd" stroke="#2f6b2f" stroke-width="1.500"/><text x="19" y="23" font-size="8" font-weight="700" text-anchor="middle" fill="#2f6b2f" font-family="Fredoka,sans-serif">€</text><circle cx="33" cy="33" r="10" fill="#f2b632" stroke="#a87800" stroke-width="2"/><text x="33" y="37.500" font-size="12" font-weight="700" text-anchor="middle" fill="#a87800" font-family="Fredoka,sans-serif">€</text></svg>',
 faiscopa:'<svg viewBox="0 0 48 48"><g stroke="#2b1d14" stroke-width="1.800"><rect x="6" y="9" width="22" height="31" rx="3" fill="#fff" transform="rotate(-10 17 24)"/><rect x="20" y="8" width="22" height="31" rx="3" fill="#fff" transform="rotate(8 31 24)"/></g><circle cx="31" cy="22" r="6" fill="#f2b632" stroke="#a87800" stroke-width="1.500"/><path d="M13 18l5 14" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/></svg>',
 gommichiddibblu:'<svg viewBox="0 0 48 48"><path d="M11 10h26l-3 32H14z" fill="#d9efff" stroke="#2a78b8" stroke-width="2"/><path d="M11 10l3-4h20l3 4" fill="#6fb8ee" stroke="#2a78b8" stroke-width="1.500"/><circle cx="20" cy="22" r="5" fill="#1e88e5"/><circle cx="29" cy="25" r="5" fill="#64b5f6"/><circle cx="22" cy="33" r="5" fill="#0d47a1"/><circle cx="31" cy="35" r="4" fill="#4fc3f7"/></svg>',
 miliaddario:'<svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="3" fill="#f2b632" stroke="#2b1d14" stroke-width="2"/><rect x="9" y="21" width="30" height="13" rx="2" fill="#c9c9c9"/><text x="24" y="18" font-size="7" font-weight="700" text-anchor="middle" fill="#2b1d14" font-family="Fredoka,sans-serif">€€€</text><path d="M12 31l5-6M20 31l5-6M28 31l5-6" stroke="#9a9a9a" stroke-width="2"/></svg>',
@@ -342,6 +367,67 @@ function cicSVG(){
   <path d="M57 60h6M41 59l-4-1M79 59l4-1" stroke="#0a0a0a" stroke-width="2.600" stroke-linecap="round"/>
   <path d="M40 54Q60 50 80 54" stroke="#222" stroke-width="2.200" fill="none" stroke-linecap="round"/></svg>`;
 }
+function benzSVG(){
+  return `<svg viewBox="0 0 120 240"><ellipse cx="60" cy="232" rx="34" ry="6" fill="rgba(0,0,0,.18)"/>
+  <rect x="43" y="150" width="16" height="74" rx="5" fill="#7b838d"/><rect x="61" y="150" width="16" height="74" rx="5" fill="#7b838d"/>
+  <rect x="43" y="212" width="16" height="6" fill="#656c75"/><rect x="61" y="212" width="16" height="6" fill="#656c75"/>
+  <path d="M43 188h16M61 188h16" stroke="#f2c230" stroke-width="3"/>
+  <path d="M38 224q11-6 21 0v6H38zM61 224q11-6 21 0v6H61z" fill="#3a3a3a"/>
+  <rect x="20" y="96" width="15" height="58" rx="7" fill="#8a919a"/><rect x="85" y="96" width="15" height="58" rx="7" fill="#8a919a"/>
+  <rect x="20" y="124" width="15" height="3" fill="#f2c230"/><rect x="85" y="124" width="15" height="3" fill="#f2c230"/>
+  <circle cx="27" cy="158" r="7" fill="#d9a77a"/><circle cx="93" cy="158" r="7" fill="#d9a77a"/>
+  <rect x="33" y="90" width="54" height="70" rx="14" fill="#8a919a"/>
+  <rect x="33" y="124" width="54" height="3" fill="#f2c230"/>
+  <path d="M60 94V158" stroke="#6a717a" stroke-width="2.200"/>
+  <rect x="38" y="104" width="14" height="10" rx="2" fill="#c0392b"/><path d="M40 109h10" stroke="#fff" stroke-width="2"/>
+  <rect x="68" y="132" width="14" height="14" rx="3" fill="#7b838d" stroke="#656c75" stroke-width="1.500"/><path d="M72 132q2-8 6 0" fill="#c0392b" stroke="#c0392b" stroke-width="3"/>
+  <path d="M50 88h20l-3 9h-14z" fill="#6f7680"/>
+  <rect x="53" y="80" width="14" height="14" fill="#d9a77a"/>
+  <circle cx="38" cy="64" r="4.500" fill="#d9a77a"/><circle cx="82" cy="64" r="4.500" fill="#d9a77a"/>
+  <ellipse cx="60" cy="62" rx="22" ry="25" fill="#d9a77a"/>
+  <path d="M38 58Q36 34 60 33Q84 34 82 58Q80 46 74 44H46Q40 46 38 58Z" fill="#111"/>
+  <rect x="45" y="29" width="30" height="9" rx="2.500" fill="#111"/>
+  <path d="M46 31v6M52 29v8M58 28v9M64 28v9M70 29v8" stroke="#2a2a2a" stroke-width="1.500"/>
+  <path d="M45 56q6-4 11-1M64 55q5-3 11 1" stroke="#111" stroke-width="2.800" fill="none" stroke-linecap="round"/>
+  <circle cx="51" cy="63" r="2.600" fill="#222"/><circle cx="69" cy="63" r="2.600" fill="#222"/>
+  <path d="M60 64q-3 6 0 7" stroke="#b98a62" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M52 76q8 3 16 0" stroke="#8a4b3a" stroke-width="2.400" fill="none" stroke-linecap="round"/></svg>`;
+}
+function minorSVG(){
+  return `<svg viewBox="0 0 120 240"><ellipse cx="60" cy="232" rx="32" ry="6" fill="rgba(0,0,0,.18)"/>
+  <rect x="45" y="180" width="12" height="42" rx="5" fill="#f1c4a4"/><rect x="63" y="180" width="12" height="42" rx="5" fill="#f1c4a4"/>
+  <rect x="42" y="168" width="36" height="22" rx="6" fill="#3b6fb6"/>
+  <ellipse cx="50" cy="226" rx="12" ry="6" fill="#fff" stroke="#c0392b" stroke-width="2"/><ellipse cx="70" cy="226" rx="12" ry="6" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <rect x="22" y="136" width="14" height="30" rx="7" fill="#f1c4a4"/><rect x="84" y="136" width="14" height="30" rx="7" fill="#f1c4a4"/>
+  <rect x="34" y="128" width="52" height="50" rx="12" fill="#ff8a3d"/>
+  <rect x="22" y="130" width="15" height="14" rx="6" fill="#ff8a3d"/><rect x="83" y="130" width="15" height="14" rx="6" fill="#ff8a3d"/>
+  <path d="M44 128v48M76 128v48" stroke="#2b2b2b" stroke-width="3.500"/>
+  <rect x="53" y="116" width="14" height="14" fill="#f1c4a4"/>
+  <ellipse cx="60" cy="100" rx="22" ry="24" fill="#f1c4a4"/>
+  <path d="M38 96Q38 74 60 74Q82 74 82 96Q80 84 60 82Q40 84 38 96Z" fill="#6b4423"/>
+  <path d="M38 88Q60 66 82 88Q82 76 60 72Q38 76 38 88Z" fill="#d32f2f"/><rect x="34" y="84" width="22" height="5" rx="2.500" fill="#b71c1c" transform="rotate(-8 45 86)"/>
+  <circle cx="51" cy="100" r="3" fill="#222"/><circle cx="69" cy="100" r="3" fill="#222"/><circle cx="52" cy="99" r="1" fill="#fff"/><circle cx="70" cy="99" r="1" fill="#fff"/>
+  <path d="M45 92q6-3 11 0M64 92q5-3 11 0" stroke="#4a2f1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M53 112q7 5 14 0" stroke="#8a4b3a" stroke-width="2.200" fill="none" stroke-linecap="round"/></svg>`;
+}
+function caraSVG(skin){
+  return `<svg viewBox="0 0 120 240"><ellipse cx="60" cy="232" rx="34" ry="6" fill="rgba(0,0,0,.2)"/>
+  <rect x="43" y="150" width="16" height="74" rx="5" fill="#0d1735"/><rect x="61" y="150" width="16" height="74" rx="5" fill="#0d1735"/>
+  <rect x="43" y="152" width="3" height="72" fill="#d32f2f"/><rect x="74" y="152" width="3" height="72" fill="#d32f2f"/>
+  <path d="M38 224q11-6 21 0v6H38zM61 224q11-6 21 0v6H61z" fill="#111"/>
+  <rect x="20" y="96" width="15" height="58" rx="7" fill="#11214f"/><rect x="85" y="96" width="15" height="58" rx="7" fill="#11214f"/>
+  <circle cx="27" cy="158" r="7.500" fill="#fff"/><circle cx="93" cy="158" r="7.500" fill="#fff"/>
+  <rect x="33" y="90" width="54" height="64" rx="13" fill="#11214f"/>
+  <path d="M36 94L84 150M84 94L36 150" stroke="#fff" stroke-width="4"/>
+  <rect x="33" y="146" width="54" height="7" fill="#fff"/><rect x="55" y="144" width="10" height="11" rx="2" fill="#c9a227"/>
+  <rect x="53" y="80" width="14" height="14" fill="${skin}"/>
+  <ellipse cx="60" cy="62" rx="22" ry="25" fill="${skin}"/>
+  <path d="M30 50Q60 18 90 50L84 56Q60 42 36 56Z" fill="#0b0b0b"/><rect x="36" y="48" width="48" height="8" rx="3" fill="#0b0b0b"/>
+  <circle cx="60" cy="44" r="5" fill="#d32f2f" stroke="#fff" stroke-width="1.500"/>
+  <circle cx="51" cy="64" r="2.600" fill="#222"/><circle cx="69" cy="64" r="2.600" fill="#222"/>
+  <path d="M44 58q7-4 12 0M64 58q5-4 12 0" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M52 76h16" stroke="#6b3b2c" stroke-width="2.600" stroke-linecap="round"/></svg>`;
+}
 const GMALUS=[
  {id:'rush',name:'Chiama tutto il quartiere',quote:'«Ragazzi, venite, c\'è la fila!»',txt:'Clienti a raffica per 7 secondi!'},
  {id:'swap',name:'Fa cambiare idea a tutti',quote:'«Anzi no, prendete un\'altra cosa…»',txt:'Tutti i clienti cambiano ordine!'},
@@ -362,8 +448,8 @@ const SLOTS=matchMedia('(max-width:640px)').matches?3:4;
 const slotEls=[];
 for(let i=0;i<SLOTS;i++){const d=document.createElement('div');d.className='slot';lane.appendChild(d);slotEls.push(d)}
 
-const G={running:false,time:TURN,score:0,combo:0,paz:100,cust:[],spawnT:1,mariT:9,sayT:8,gioT:20,gioPending:false,gioActive:false,cool:0,lastG:'',cicActive:false,mariSeen:false,gioSeen:false,mariPending:false,mariActive:false,
- fx:{chat:0,freeze:0,fog:0,shuffle:0,rush:0,slow:0},last:0,uid:0,lastMalus:'',served:0,mariServed:0,best:0,order:[],turn:1};
+const G={running:false,time:TURN,score:0,combo:0,paz:100,cust:[],spawnT:1,mariT:9,sayT:8,gioT:20,gioPending:false,gioActive:false,cool:0,lastG:'',cicActive:false,benzT:24,benzPending:false,benzActive:false,minorT:28,minorPending:false,minorActive:false,mariSeen:false,gioSeen:false,mariPending:false,mariActive:false,
+ fx:{chat:0,freeze:0,fog:0,shuffle:0,rush:0,slow:0,police:0},last:0,uid:0,lastMalus:'',served:0,mariServed:0,best:0,order:[],turn:1};
 function ORD(){return ITEMS.map((_,i)=>i).filter(i=>(ITEMS[i].t||1)<=G.turn)}
 try{G.best=+localStorage.getItem('tabMenomatedBest')||0}catch(e){}
 
@@ -372,7 +458,7 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 let ac=null,muted=false;
 function beep(f,d,type,v,delay){if(muted||!ac)return;const t=ac.currentTime+(delay||0);const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}
 const sfx={ok(){beep(660,.12,'triangle');beep(990,.16,'triangle',.08,.09)},bad(){beep(130,.25,'sawtooth',.07)},done(){beep(523,.1,'triangle');beep(659,.1,'triangle',.08,.08);beep(784,.18,'triangle',.08,.16)},
- malus(){beep(330,.22,'sawtooth',.06);beep(277,.22,'sawtooth',.06,.2);beep(220,.4,'sawtooth',.06,.4);vib([60,40,60])},angry(){beep(180,.3,'square',.05);vib(80)}};
+ malus(){beep(330,.22,'sawtooth',.06);beep(277,.22,'sawtooth',.06,.2);beep(220,.4,'sawtooth',.06,.4);vib([60,40,60])},angry(){beep(180,.3,'square',.05);vib(80)},siren(){for(let i=0;i<6;i++)beep(i%2?640:880,.25,'sine',.07,i*.25);vib([200,100,200])}};
 $('snd').onclick=()=>{muted=!muted;$('snd').textContent=muted?'🔇':'🔊'};
 
 /* shelf */
@@ -386,8 +472,8 @@ function renderShelf(){
     shelf.appendChild(b);
   });
   const n=G.order.length,mob=matchMedia('(max-width:640px)').matches;
-  shelf.style.gridTemplateColumns=`repeat(${mob?(n>8?5:4):(n>8?Math.ceil(n/2):8)},1fr)`;
-  shelf.classList.toggle('many',n>8);game.classList.toggle('huge',n>10);
+  shelf.style.gridTemplateColumns=`repeat(${mob?(n>14?6:n>8?5:4):(n>8?Math.ceil(n/2):8)},1fr)`;
+  shelf.classList.toggle('many',n>8);shelf.classList.toggle('dense',n>14);game.classList.toggle('huge',n>10);
   shelf.classList.toggle('shuf',G.fx.shuffle>0);
   shelf.classList.toggle('frozen',G.fx.freeze>0);
   const m=shelf.querySelector('.item.m');if(m)m.classList.toggle('alert',G.mariActive);
@@ -404,17 +490,19 @@ function pop(text,el,cls){
 }
 function bubbleHTML(c){
   const icons=c.orders.map(id=>ICON[id]).join('');
-  return `<div class="items">${icons}</div>${c.mari?'<div class="say">CRUCIJOLLY!</div>':c.gio?'<div class="say gs">N PACCHETTI!</div>':''}<div class="pb"><i></i></div>`;
+  return `<div class="items">${icons}</div>${c.mari?'<div class="say">CRUCIJOLLY!</div>':c.gio?'<div class="say gs">N PACCHETTI!</div>':c.benz?'<div class="say gb">CAMBIO!</div>':c.minor?'<div class="say gm">SIGARETTE?</div>':''}<div class="pb"><i></i></div>`;
 }
 function renderBubble(c){c.bub.innerHTML=bubbleHTML(c);c.bar=c.bub.querySelector('.pb i');updBar(c)}
 function updBar(c){const p=Math.max(0,c.pat/c.max);c.bar.style.width=(p*100)+'%';c.bub.classList.toggle('low',p<.3)}
 
 function spawn(kind,slot){
-  const mari=kind==='mari',gio=kind==='gio',cic=kind==='cic';
-  const el=document.createElement('div');el.className='cust'+(mari?' mari':'')+(gio?' gio':'')+(cic?' cic':'');
+  const mari=kind==='mari',gio=kind==='gio',cic=kind==='cic',benz=kind==='benz',minor=kind==='minor';
+  const el=document.createElement('div');el.className='cust'+(mari?' mari':'')+(gio?' gio':'')+(cic?' cic':'')+(benz?' benz':'')+(minor?' minor':'');
   const elapsed=TURN-G.time;
   let orders;
-  if(mari||gio){
+  if(minor)orders=['bionde'];
+  else if(benz)orders=['cambio'];
+  else if(mari||gio){
     const X=(mari?MARI_X:GIO_X).slice(0,Math.min(3,G.turn-1));
     const maxExtra=X.length+Math.min(2,Math.max(0,G.turn-4));
     const flag=mari?'mariSeen':'gioSeen';
@@ -432,26 +520,36 @@ function spawn(kind,slot){
     else{const limit=Math.min(4,1+G.turn);const kk=1+Math.floor(Math.random()*limit);while(orders.length<kk)orders.push(rnd(REG))}
   }
   const base=Math.max(7,15-elapsed/15-(G.turn-1)*1.5);
-  const max=mari?22+3*(orders.length-1):gio?8:base+3.5*(orders.length-1)+(cic?3:0);
-  el.innerHTML=(mari?mariSVG():gio?gioSVG():cic?cicSVG():custSVG())+(mari?'<span class="tag">MARIELLA</span>':gio?'<span class="tag">GIOVANNI · 8s</span>':cic?'<span class="tag">CICCIOLEOTTA</span>':'');
+  const max=mari?22+3*(orders.length-1):gio?8:minor?8:benz?10:base+3.5*(orders.length-1)+(cic?3:0);
+  el.innerHTML=(mari?mariSVG():gio?gioSVG():cic?cicSVG():benz?benzSVG():minor?minorSVG():custSVG())+(mari?'<span class="tag">MARIELLA</span>':gio?'<span class="tag">GIOVANNI · 8s</span>':cic?'<span class="tag">CICCIOLEOTTA</span>':benz?'<span class="tag">CICCIOCOPPOLA</span>':minor?'<span class="tag">MINORENNE · 8s</span>':'');
   const bub=document.createElement('div');bub.className='bubble';el.appendChild(bub);
   slotEls[slot].appendChild(el);
-  const c={id:++G.uid,slot,mari,gio,cic,orders,pat:max,max,el,bub,leaving:false,wait:5,kicked:false,tag:el.querySelector('.tag')};
+  const c={id:++G.uid,slot,mari,gio,cic,benz,minor,orders,pat:max,max,el,bub,leaving:false,wait:5,kicked:false,tag:el.querySelector('.tag')};
   G.cust.push(c);renderBubble(c);
+  if(minor)G.minorActive=true;
+  if(benz){
+    G.benzActive=true;
+    el.addEventListener('pointerdown',e=>{e.preventDefault();onItem('cambio')});
+    const say=rnd([['PEZZIMMEDDA','Pezzimmedda'],['FIGGHISUKAMINCHI','Figghi su ca minchia']]);
+    setTimeout(()=>{if(G.running&&!c.leaving)gShout(c,say[0],say[1],'gray',.5)},550);
+  }
   if(cic){G.cicActive=true;setTimeout(()=>{if(G.running&&!c.leaving)gShout(c,'CCCCCCCIAOOOOOOO','Cccciaooooo','brown',.9)},550)}
   if(mari)applyMalus(c);
   if(gio){applyGMalus(c);setTimeout(()=>{if(G.running&&!c.leaving)gShout(c,'EEEEEEEHHHHHH','Eeeeeeehhhhhh')},550)}
 }
 function removeCust(c){setTimeout(()=>{c.el.remove();G.cust=G.cust.filter(x=>x!==c)},480)}
 function leave(c,happy){
+  if(!happy&&c.minor){c.leaving=true;c.el.classList.add('angry');c.bub.style.display='none';G.minorActive=false;G.minorT=25+Math.random()*12;G.combo=0;removeCust(c);policeShow();return}
   if(!happy&&c.gio)gShout(c,'MAAAAACCCCCOOOO','Maaaaacccccoooo');
   c.leaving=true;c.el.classList.add(happy?'happy':'angry');c.bub.style.display='none';
   if(!happy){
     G.paz-=c.mari?20:c.gio?15:12;G.combo=0;sfx.angry();
-    pop(c.mari?'Mariella sbuffa! −20':c.gio?'Giovanni se ne va! −15':c.cic?'CICCIOLEOTTA se ne va! −12':'Cliente furioso! −12',c.el,'bad');
+    pop(c.mari?'Mariella sbuffa! −20':c.gio?'Giovanni se ne va! −15':c.cic?'CICCIOLEOTTA se ne va! −12':c.benz?'CICCIOCOPPOLA si arrabbia! −12':'Cliente furioso! −12',c.el,'bad');
   }
   if(c.mari){G.mariActive=false;G.mariT=10+Math.random()*7}
   if(c.cic)G.cicActive=false;
+  if(c.minor){G.minorActive=false;G.minorT=25+Math.random()*12}
+  if(c.benz){G.benzActive=false;G.benzT=25+Math.random()*10}
   if(c.gio){G.gioActive=false;G.gioT=18+Math.random()*12}
   removeCust(c);
   if(G.paz<=0){G.paz=0;hud();end(false)}
@@ -476,11 +574,21 @@ function applyGMalus(c){
   const m=rnd(GMALUS.filter(x=>x.id!==G.lastG));G.lastG=m.id;sfx.malus();
   G.chipNames=G.chipNames||{};
   if(m.id==='rush'){G.fx.rush=7;G.chipNames.rush=m.name;for(let i=0;i<2;i++){const s=freeSlot();if(s>=0)spawn('reg',s)}}
-  else if(m.id==='swap'){G.cust.forEach(x=>{if(!x.mari&&!x.gio&&!x.leaving){x.orders=x.orders.map(()=>rnd(REG));renderBubble(x)}});pop('Ordini cambiati!',c.el,'bad')}
+  else if(m.id==='swap'){G.cust.forEach(x=>{if(!x.mari&&!x.gio&&!x.benz&&!x.minor&&!x.leaving){x.orders=x.orders.map(()=>rnd(REG));renderBubble(x)}});pop('Ordini cambiati!',c.el,'bad')}
   else if(m.id==='haggle'){G.score=Math.max(0,G.score-60);G.combo=0;pop('−60 punti, combo persa',c.el,'bad')}
   else if(m.id==='slow'){G.fx.slow=8;G.cool=0;G.chipNames.slow=m.name}
 }
+function policeShow(){
+  sfx.siren();
+  const t=document.createElement('div');t.className='resp';t.textContent='RESPONSIBLE';$('floats').appendChild(t);setTimeout(()=>t.remove(),2600);
+  document.querySelectorAll('.police').forEach(e=>e.remove());
+  const pl=document.createElement('div');pl.className='police';
+  pl.innerHTML='<div class="pbub">DOCUMENTI!</div>'+caraSVG('#f1c4a4')+caraSVG('#d9a77a');
+  stage.appendChild(pl);
+  G.fx.police=4;G.chipNames.police='Carabinieri';game.classList.add('siren');
+}
 function fxEnd(k){
+  if(k==='police'){document.querySelectorAll('.police').forEach(e=>e.remove());game.classList.remove('siren')}
   if(k==='shuffle'){G.order=ORD();renderShelf()}
   if(k==='freeze'){gio.classList.remove('frozen');shelf.classList.remove('frozen')}
   if(k==='fog')game.classList.remove('fog');
@@ -541,7 +649,14 @@ function onItem(id){
   if(!G.running)return;
   if(G.fx.freeze>0){gio.classList.remove('shake');void gio.offsetWidth;gio.classList.add('shake');return}
   if(G.fx.slow>0&&performance.now()<G.cool){gio.classList.remove('shake');void gio.offsetWidth;gio.classList.add('shake');return}
-  const cands=G.cust.filter(c=>!c.leaving&&c.orders.includes(id));
+  if(id==='caccia'){
+    const m=G.cust.find(c=>c.minor&&!c.leaving);
+    if(!m){G.combo=0;G.score=Math.max(0,G.score-10);sfx.bad();gio.classList.remove('shake');void gio.offsetWidth;gio.classList.add('shake');pop('Nessun minorenne! −10',null,'bad');return}
+    G.score+=100;G.combo++;G.paz=Math.min(100,G.paz+3);sfx.done();pop('Cacciato via! +100',m.el,'good');
+    gio.classList.remove('serve');void gio.offsetWidth;gio.classList.add('serve');leave(m,true);return;
+  }
+  const cands=G.cust.filter(c=>!c.leaving&&!c.minor&&c.orders.includes(id));
+  if(!cands.length&&id==='bionde'){const m=G.cust.find(c=>c.minor&&!c.leaving);if(m){G.score=Math.max(0,G.score-100);G.combo=0;pop('VENDUTO A UN MINORENNE! −100',m.el,'bad');leave(m,true);policeShow();return}}
   if(!cands.length){
     G.combo=0;G.score=Math.max(0,G.score-10);sfx.bad();
     gio.classList.remove('shake');void gio.offsetWidth;gio.classList.add('shake');
@@ -556,6 +671,7 @@ function onItem(id){
   let pts=60+Math.round(40*Math.max(0,c.pat/c.max));
   if(c.mari){pts+=150;G.paz=Math.min(100,G.paz+10);G.mariServed++;pop('Finalmente! +10 pazienza',c.el,'good')}
   else if(c.gio){pts+=120;G.paz=Math.min(100,G.paz+6);pop('Giovanni è soddisfatto! +6 pazienza',c.el,'good')}
+  else if(c.benz){pts+=90;G.paz=Math.min(100,G.paz+3);pop('Cambio fatto! +3 pazienza',c.el,'good')}
   else if(c.cic){pts+=60;G.paz=Math.min(100,G.paz+3);pop('CICCIOLEOTTA è contento! +3 pazienza',c.el,'good')}
   else G.paz=Math.min(100,G.paz+2);
   pts=Math.round(pts*mult);G.score+=pts;G.combo++;G.served++;sfx.done();
@@ -567,13 +683,18 @@ function onItem(id){
 function update(dt){
   G.time-=dt;if(G.time<=0){G.time=0;hud();end(true);return}
   const elapsed=TURN-G.time;
+  if(G.fx.police>0){G.paz-=6*dt;if(G.paz<=0){G.paz=0;hud();end(false);return}}
   for(const k in G.fx){if(G.fx[k]>0){G.fx[k]=Math.max(0,G.fx[k]-dt);if(G.fx[k]===0)fxEnd(k)}}
   G.sayT-=dt;if(G.sayT<=0){gSay();G.sayT=9+Math.random()*16}
   if(!G.mariActive&&!G.mariPending){G.mariT-=dt;if(G.mariT<=0)G.mariPending=true}
   if(G.mariPending){const s=freeSlot();if(s>=0){spawn('mari',s);G.mariPending=false;G.mariActive=true;renderShelf()}}
   if(!G.gioActive&&!G.gioPending){G.gioT-=dt;if(G.gioT<=0)G.gioPending=true}
   if(G.gioPending&&!G.mariPending){const s=freeSlot();if(s>=0){spawn('gio',s);G.gioPending=false;G.gioActive=true}}
-  if(!G.mariPending&&!G.gioPending){
+  if(!G.minorActive&&!G.minorPending){G.minorT-=dt;if(G.minorT<=0)G.minorPending=true}
+  if(G.minorPending&&!G.mariPending&&!G.gioPending&&!G.benzPending){const s=freeSlot();if(s>=0){spawn('minor',s);G.minorPending=false}}
+  if(!G.benzActive&&!G.benzPending){G.benzT-=dt;if(G.benzT<=0)G.benzPending=true}
+  if(G.benzPending&&!G.mariPending&&!G.gioPending){const s=freeSlot();if(s>=0){spawn('benz',s);G.benzPending=false}}
+  if(!G.mariPending&&!G.gioPending&&!G.benzPending&&!G.minorPending){
     G.spawnT-=dt;
     if(G.spawnT<=0){const s=freeSlot();if(s>=0){spawn((!G.cicActive&&G.time>12&&Math.random()<.14)?'cic':'reg',s);G.spawnT=Math.max(1.4,4-elapsed/30-(G.turn-1)*.5)*(.8+Math.random()*.5)*(G.fx.rush>0?.35:1)}else G.spawnT=.5}
   }
@@ -582,6 +703,7 @@ function update(dt){
     if(c.mari&&!c.kicked){c.wait-=dt;c.tag.textContent='MARIELLA · '+Math.max(0,Math.ceil(c.wait))+'s';if(c.wait<=0)kick(c)}
     c.pat-=dt*((!c.mari&&G.fx.chat>0)?2.6:1);
     if(c.gio)c.tag.textContent='GIOVANNI · '+Math.max(0,Math.ceil(c.pat))+'s';
+    if(c.minor)c.tag.textContent='MINORENNE · '+Math.max(0,Math.ceil(c.pat))+'s';
     updBar(c);
     if(c.pat<=0){leave(c,false);if(!G.running)return}
   }
@@ -593,7 +715,7 @@ function hud(){
   $('hScore').textContent=G.score;
   $('hCombo').textContent='x'+(1+Math.min(G.combo,10)*.1).toFixed(1).replace('.0','');
   const p=$('hPaz');p.style.width=Math.max(0,G.paz)+'%';p.style.background=`hsl(${Math.max(0,G.paz)*1.2},70%,45%)`;
-  shelf.querySelectorAll('.item.m').forEach(e=>e.classList.toggle('alert',G.mariActive));shelf.querySelectorAll('.item.g').forEach(e=>e.classList.toggle('alert',G.gioActive));
+  shelf.querySelectorAll('.item.m').forEach(e=>e.classList.toggle('alert',G.mariActive));shelf.querySelectorAll('.item.g').forEach(e=>e.classList.toggle('alert',G.gioActive));shelf.querySelectorAll('.item.b').forEach(e=>e.classList.toggle('alert',G.benzActive));shelf.querySelectorAll('.item.x').forEach(e=>e.classList.toggle('alert',G.minorActive));
   $('hTurn').textContent='Turno '+G.turn;
   gio.dataset.mood=(G.fx.freeze>0||G.paz<30)?'stress':(G.paz<65?'neutral':'happy');
   const act=Object.keys(G.fx).filter(k=>G.fx[k]>0).map(k=>`<span class="chip">${G.chipNames[k]} · ${Math.ceil(G.fx[k])}s</span>`).join('');
@@ -614,6 +736,7 @@ function intro(){
   <div class="rule">🚬 <b>Tabacchi e caramelle:</b> clicca il prodotto che compare nel fumetto del cliente. Più sei veloce, più punti e combo.<br>
   📰 <b>Attenzione a Mariella!</b> Ogni volta che arriva a chiedere un <b>CRUCIJOLLY</b> scatta un <b>malus</b> a sorpresa. Servila in fretta: se aspetta più di <b>5 secondi</b> grida «ZINGARAAAAA!» e tira un <b>calcio</b> a Giorgia (−10 pazienza, −50 punti, Giorgia stordita).</div>
   <div class="rule" style="border-left:5px solid #1d3a8a">🧓 <b>Giovanni</b> (tuta blu, capelli bianchi) vuole <b>NPACHETTISIGARETTI</b> e ha fretta: servilo entro <b>8 secondi</b> o se ne va (−15 pazienza). Anche lui porta un <b>malus</b>! Quando arriva fa «EEEEEEEHHHHHH», se lo lasci andare via esclama «MAAAAACCCCCOOOO».</div>
+  <div class="rule" style="border-left:5px solid #d32f2f">🧒 Se arriva un <b>MINORENNE</b> che chiede le sigarette <b>non servirlo</b>: premi <b>CACCIA VIA</b> entro <b>8 secondi</b>. Altrimenti compare «RESPONSIBLE» e arrivano i <b>Carabinieri</b>, che fanno crollare la pazienza di Giorgia.</div>
   <p>Ogni tanto, a sorpresa, Giorgia perde le staffe: «MA COME SI PERMETTE?».</p>
   <p>Ogni turno dura <b>${TURN} secondi</b>. Se lo superi inizia il turno dopo, con più richieste per tutti.${G.best?`<br>Record: <b>${G.best}</b> punti`:''}</p>
   <button class="btn" id="go">Apri il turno</button>`;
@@ -624,8 +747,8 @@ function start(cont){
   G.cust.forEach(c=>c.el.remove());
   if(cont){G.turn++;G.paz=Math.min(100,G.paz+40)}
   else{G.turn=1;G.score=0;G.paz=100;G.served=0;G.mariServed=0}
-  Object.assign(G,{running:true,time:TURN,combo:0,cust:[],spawnT:1,mariT:9,sayT:6+Math.random()*8,gioT:18+Math.random()*6,gioPending:false,gioActive:false,cool:0,lastG:'',cicActive:false,mariSeen:false,gioSeen:false,mariPending:false,mariActive:false,
-   fx:{chat:0,freeze:0,fog:0,shuffle:0,rush:0,slow:0},order:ORD(),chipNames:{}});
+  Object.assign(G,{running:true,time:TURN,combo:0,cust:[],spawnT:1,mariT:9,sayT:6+Math.random()*8,gioT:18+Math.random()*6,gioPending:false,gioActive:false,cool:0,lastG:'',cicActive:false,benzT:20+Math.random()*10,benzPending:false,benzActive:false,minorT:26+Math.random()*10,minorPending:false,minorActive:false,mariSeen:false,gioSeen:false,mariPending:false,mariActive:false,
+   fx:{chat:0,freeze:0,fog:0,shuffle:0,rush:0,slow:0,police:0},order:ORD(),chipNames:{}});
   $('floats').innerHTML='';game.classList.remove('fog');gio.classList.remove('frozen');
   renderShelf();hud();ov.classList.add('hide');
   G.last=performance.now();requestAnimationFrame(tick);

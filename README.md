@@ -27,6 +27,17 @@ Gioco arcade a tempo in HTML/CSS/JavaScript, senza dipendenze: Giorgia Menomated
 
 Ogni tanto entra **CICCIOLEOTTA** (testa pelata, barba nera, baffi sottili, occhiali neri tondi, felpa panna con cappuccio, jeans larghi, scarpe bianche). Ordina come un cliente normale ma ha un po' più pazienza: servilo per ottenere +60 punti e +3 di pazienza, altrimenti se ne va (−12). Quando entra urla «CCCCCCCIAOOOOOOO». Non porta malus.
 
+## Il benzinaio
+
+Ogni tanto arriva **CICCIOCOPPOLA**, il benzinaio (tuta grigia da lavoro, capelli neri a spazzola). Non è un cliente: vuole che Giorgia gli **cambi i soldi**. Quando entra urla a caso «PEZZIMMEDDA» oppure «FIGGHISUKAMINCHI». Per servirlo tocca lui (o il pulsante **CAMBIO SOLDI** sullo scaffale) entro 10 secondi: +90 punti e +3 pazienza. Se aspetti troppo si arrabbia e Giorgia perde 12 di pazienza. Non porta malus.
+
+## Il minorenne
+
+Ogni tanto arriva un **MINORENNE** (maglietta arancione, cappellino rosso) che chiede le sigarette. **Non va servito**: Giorgia deve premere il pulsante rosso **CACCIA VIA** entro **8 secondi** (+100 punti e +3 pazienza).
+- Se la scadenza passa, compare la scritta enorme **RESPONSIBLE**, parte la sirena e arrivano due **Carabinieri** che per 4 secondi fanno crollare la pazienza di Giorgia (circa −24).
+- Se Giorgia gli vende le sigarette, l'effetto è lo stesso, con in più −100 punti.
+- Premere CACCIA VIA quando non c'è nessun minorenne costa −10 punti e la combo.
+
 ## Turni
 
 Se Giorgia supera il turno (pazienza sopra zero allo scadere dei 90 secondi) inizia il turno successivo: punteggio mantenuto, un po' di pazienza recuperata, clienti più numerosi e più veloci, ordini con più prodotti (fino a 4). Se la pazienza arriva a zero si riparte dal turno 1.
