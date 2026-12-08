@@ -1,0 +1,68 @@
+# Tabaccheria Menomated
+
+Gioco arcade a tempo in HTML/CSS/JavaScript, senza dipendenze: Giorgia Menomated è la cassiera di una tabaccheria e deve servire la fila di clienti prima che perdano la pazienza.
+
+## Come si gioca
+
+- Clicca il prodotto richiesto nel fumetto del cliente (oppure usa i tasti **1–8** da tastiera).
+- Sigarette, accendino, cartine, gommose, liquirizia e lecca-lecca: più sei veloce, più punti e combo.
+- Un cliente che se ne va arrabbiato fa calare la **pazienza** di Giorgia. A zero, serranda giù.
+- A intervalli casuali arriva **Mariella** a chiedere un **CRUCIJOLLY** e fa scattare un **malus**:
+  - *Chiacchiera senza fine*: gli altri clienti perdono pazienza 2,6× più in fretta
+  - *Cerca il portafoglio*: Giorgia bloccata per 3 secondi
+  - *Scaffali sottosopra*: i prodotti vengono rimescolati
+  - *Nuvola di profumo*: gli ordini diventano illeggibili
+  - *Paga in monetine da 1 cent*: −80 punti e −6 pazienza
+- Ogni tanto arriva anche **Giovanni** (tuta blu scuro, capelli bianchi, scarpe bianche) che vuole **NPACHETTISIGARETTI**. Va servito entro **8 secondi**, altrimenti se ne va e Giorgia perde 15 di pazienza. Anche lui porta un malus a caso:
+  - *Chiama tutto il quartiere*: clienti a raffica per 7 secondi
+  - *Fa cambiare idea a tutti*: tutti i clienti cambiano ordine
+  - *Chiede lo sconto*: −60 punti e combo azzerata
+  - *Parla piano, Giorgia*: Giorgia serve a rilento per 8 secondi
+  - Quando entra Giovanni urla «EEEEEEEHHHHHH»; se scade il tempo e se ne va esclama «MAAAAACCCCCOOOO» (fumetto, suono e voce del browser, se disponibile).
+- Se Mariella non viene servita entro **5 secondi** grida «ZINGARAAAAA!» e tira un **calcio** a Giorgia: −10 pazienza, −50 punti e Giorgia è stordita per 1,5 secondi.
+- A intervalli del tutto casuali Giorgia perde le staffe e dice: «MA COME SI PERMETTE?» (fumetto, suono e voce del browser, se disponibile).
+- Ogni turno dura **90 secondi**. Il record è salvato nel browser (`localStorage`).
+
+## Turni
+
+Se Giorgia supera il turno (pazienza sopra zero allo scadere dei 90 secondi) inizia il turno successivo: punteggio mantenuto, un po' di pazienza recuperata, clienti più numerosi e più veloci, ordini con più prodotti (fino a 4). Se la pazienza arriva a zero si riparte dal turno 1.
+
+| Turno | Mariella può chiedere anche | Giovanni può chiedere anche |
+|-------|-----------------------|-----------------------|
+| 1 | solo CRUCIJOLLY | solo NPACHETTISIGARETTI |
+| 2 | FAI SCOPA | GOMMICHIDDIBBLU |
+| 3 | MILIADDARIO | TANNICCHIAISESS |
+| 4 | VENTIPPPER | NCAFEEE |
+| 5 e oltre | fino a 2 prodotti base in più | fino a 2 prodotti base in più |
+
+Il numero di prodotti **varia a ogni cliente**: i clienti normali chiedono da 1 fino a 4 prodotti (dal turno 2 in poi), Mariella e Giovanni chiedono sempre il loro prodotto di base più un numero casuale di extra tra quelli sbloccati. La prima volta che compaiono in un nuovo turno chiedono di sicuro l'ultimo prodotto sbloccato. Lo scaffale arriva a 14 prodotti. Giovanni resta a 8 secondi.
+
+## Su telefono
+
+Il gioco è pensato anche per il touch: in verticale mostra 3 posti alla cassa, scaffale a 4 colonne con pulsanti grandi, e in orizzontale tutto in una schermata. Quando arrivano Mariella o Giovanni non compaiono messaggi di malus a schermo: restano solo l'effetto, il cartellino con il conto alla rovescia e l'etichetta del malus attivo sotto la scena. Sui telefoni che lo supportano c'è anche una breve vibrazione.
+
+## Avvio in locale
+
+Basta aprire `index.html` nel browser. Nessuna installazione.
+
+```bash
+git clone https://github.com/<tuo-utente>/tabaccheria-menomated.git
+cd tabaccheria-menomated
+open index.html   # su Linux: xdg-open index.html
+```
+
+## Pubblicarlo con GitHub Pages
+
+1. Carica il repository su GitHub.
+2. Vai in **Settings → Pages**.
+3. In *Build and deployment* scegli **Deploy from a branch**, branch `main`, cartella `/ (root)`.
+4. Dopo un minuto il gioco sarà online su `https://<tuo-utente>.github.io/tabaccheria-menomated/`.
+
+## Note tecniche
+
+- Un unico file, grafica interamente in SVG inline, audio generato con Web Audio API.
+- L'unica risorsa esterna è il font Fredoka da Google Fonts; offline si usa un font di sistema.
+
+## Licenza
+
+MIT, vedi [LICENSE](LICENSE).
