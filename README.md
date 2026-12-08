@@ -56,7 +56,17 @@ Il numero di prodotti **varia a ogni cliente**: i clienti normali chiedono da 1 
 
 Il gioco è pensato anche per il touch: in verticale mostra 3 posti alla cassa, scaffale a 4 colonne con pulsanti grandi, e in orizzontale tutto in una schermata. Quando arrivano Mariella o Giovanni non compaiono messaggi di malus a schermo: restano solo l'effetto, il cartellino con il conto alla rovescia e l'etichetta del malus attivo sotto la scena. Sui telefoni che lo supportano c'è anche una breve vibrazione.
 
+## Il gabbiotto e i rapinatori
+
+Giorgia lavora dentro un gabbiotto con porta. Quando cambia i soldi a CICCIOCOPPOLA la porta si **apre**: va richiusa a mano con il tasto **CHIUDI PORTA** (o toccando la porta). Ogni tanto entrano i **rapinatori**:
+
+- porta chiusa: se ne vanno a mani vuote, compare **RESPONSIBLE** (+50 punti);
+- porta aperta: compare **NONRESPONSIBLE**, rubano l'incasso del turno e la pazienza di Giorgia si dimezza.
+
 ## Voce sintetica
+
+Su **Android (Chrome)** serve la voce italiana di Google: Impostazioni → Gestione generale → Sintesi vocale → installa l'italiano. Tocca "Prova la voce" e alza il volume multimediale.
+
 
 Le frasi urlate dai personaggi usano la sintesi vocale del browser (Web Speech API). Sull'iPhone la voce parte solo dopo un tocco dell'utente e serve una voce italiana installata (Impostazioni → Accessibilità → Contenuti letti → Voci → Italiano). Nella schermata iniziale c'è il pulsante «Prova la voce» che sblocca l'audio e verifica se la voce italiana c'è. Se non si sente nulla controlla il volume multimediale del telefono.
 

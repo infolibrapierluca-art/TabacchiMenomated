@@ -45,7 +45,7 @@ button{font-family:inherit}
 .sign::after{content:"";position:absolute;left:50%;top:100%;width:4px;height:10px;background:#555}
 .wallshelf{position:absolute;right:14px;top:14px;width:32%;height:64px;display:flex;gap:4px;align-items:flex-end;padding:0 6px;border-bottom:6px solid #6b4423}
 .wallshelf i{flex:1;border-radius:3px 3px 0 0}
-.lane{position:absolute;left:0;bottom:0;width:68%;height:100%;display:flex;flex-direction:row-reverse}
+.lane{position:absolute;left:0;bottom:0;width:58%;height:100%;display:flex;flex-direction:row-reverse}
 .slot{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6%;position:relative}
 .cust{position:relative;width:96%;max-width:130px;animation:enter .5s ease-out}
 .cust svg{display:block;width:100%;height:auto;overflow:visible}
@@ -62,6 +62,29 @@ button{font-family:inherit}
 .item.x{background:#ffe0e0;border-bottom-color:#d32f2f}
 .item.x.alert{animation:pulse .5s infinite alternate}
 .shelf.dense .item{font-size:9px}.shelf.dense .item svg{width:28px}
+.booth{position:absolute;right:0;bottom:0;width:40%;height:90%;z-index:4;pointer-events:none}
+.broof{position:absolute;left:-1%;right:-1%;top:0;height:12%;background:linear-gradient(#7a4e2d,#5b3820);border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff3d9;letter-spacing:.22em;font-size:clamp(10px,2vw,16px);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.blamp{position:absolute;right:10px;top:50%;width:13px;height:13px;margin-top:-6px;border-radius:50%;background:#43c15f;box-shadow:0 0 8px #43c15f}
+[data-door=open] .blamp{background:#e53935;box-shadow:0 0 10px #e53935;animation:lamp .4s infinite alternate}
+@keyframes lamp{to{opacity:.25}}
+.bglass{position:absolute;left:0;right:0;top:12%;bottom:var(--cnt,21%);background:linear-gradient(135deg,rgba(190,225,255,.26),rgba(190,225,255,.1));border:5px solid #5b3820;border-bottom:none;border-top-width:3px}
+.bdoor{position:absolute;left:0;top:12%;bottom:var(--cnt,21%);width:30%;background:linear-gradient(135deg,rgba(215,238,255,.55),rgba(190,225,255,.3));border:5px solid #4a2f1a;border-top-width:3px;border-bottom:none;transform-origin:left center;transition:transform .45s,background .45s;pointer-events:auto;cursor:pointer}
+.bdoor::after{content:"";position:absolute;left:18%;right:18%;top:14%;height:36%;border:2px solid rgba(255,255,255,.55)}
+.bknob{position:absolute;right:5px;top:55%;width:9px;height:9px;border-radius:50%;background:#f2c230;box-shadow:0 0 0 2px #a87800}
+.bstate{position:absolute;left:50%;top:4px;transform:translateX(-50%);font-size:clamp(7px,1.3vw,10px);background:#2f8a3a;color:#fff;border-radius:6px;padding:0 5px;white-space:nowrap}
+[data-door=open] .bdoor{transform:perspective(500px) rotateY(-80deg);background:rgba(110,66,38,.85)}
+[data-door=open] .bstate{background:#e53935}
+.item.d{background:#e6e0f5;border-bottom-color:#6b4fa3}
+.item.d.alert{animation:pulse .5s infinite alternate}
+.resp.small{font-size:clamp(30px,9.2vw,96px)}
+.robbers{position:absolute;left:-30%;bottom:5%;z-index:6;display:flex;gap:6px;align-items:flex-end;transition:left 1.2s ease-out}
+.robbers.in{left:var(--rx,36%)}
+.robbers.steal{left:var(--rx2,50%);transition:left .5s ease-in}
+.robbers.leave{left:-40%;transition:left 1.2s ease-in}
+.robbers.bump{animation:bump .3s 4}
+.robbers svg{width:clamp(56px,12vw,100px);height:auto;display:block}
+.robbers svg:last-of-type{transform:scaleX(-1)}
+@keyframes bump{50%{transform:translateX(10px)}}
 .resp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-6deg);z-index:12;font-weight:700;font-size:clamp(44px,13vw,130px);color:#fff;-webkit-text-stroke:5px #c0150f;paint-order:stroke fill;text-shadow:0 6px 0 #7a0c08;white-space:nowrap;animation:resp 2.6s forwards;pointer-events:none}
 @keyframes resp{0%{transform:translate(-50%,-50%) rotate(-6deg) scale(3);opacity:0}15%{transform:translate(-50%,-50%) rotate(-6deg) scale(1);opacity:1}80%{transform:translate(-50%,-50%) rotate(-6deg) scale(1.04);opacity:1}100%{transform:translate(-50%,-50%) rotate(-6deg) scale(1.1);opacity:0}}
 .police{position:absolute;left:20%;bottom:4%;z-index:6;display:flex;gap:4px;align-items:flex-end;animation:copin .5s ease-out}
@@ -187,6 +210,11 @@ button{font-family:inherit}
     </svg>
   </div>
   <div class="counter"><span class="plate">GIORGIA MENOMATED</span></div>
+  <div class="booth" id="booth" data-door="closed">
+    <div class="broof"><span>CASSA</span><i class="blamp"></i></div>
+    <div class="bglass"></div>
+    <div class="bdoor" id="bdoor"><i class="bknob"></i><b class="bstate">CHIUSA</b></div>
+  </div>
 
    <div id="floats"></div>
 </div>
@@ -203,7 +231,7 @@ button{font-family:inherit}
 .item.t{border-bottom-color:#6b8fc4}.item.c{border-bottom-color:#e98fb6}
 .item.m{background:#fff0a8;border-bottom-color:#d9a400}
 .item.g{background:#dfe8ff;border-bottom-color:#1d3a8a}
-.item.g span:last-child,.item.m span:last-child,.item.b span:last-child,.item.x span:last-child{font-size:9px;word-break:break-all;line-height:1.05;text-align:center}
+.item.g span:last-child,.item.m span:last-child,.item.b span:last-child,.item.x span:last-child,.item.d span:last-child{font-size:9px;word-break:break-all;line-height:1.05;text-align:center}
 .item.g.alert{animation:pulse .6s infinite alternate}
 .item.m.alert{animation:pulse .6s infinite alternate}
 @keyframes pulse{to{transform:scale(1.07)}}
@@ -250,12 +278,14 @@ const ITEMS=[
  {id:'ventippper',name:'VENTIPPPER',cat:'m',t:4},
  {id:'ncafeee',name:'NCAFEEE',cat:'g',t:4},
  {id:'cambio',name:'CAMBIO SOLDI',cat:'b'},
- {id:'caccia',name:'CACCIA VIA',cat:'x'}
+ {id:'caccia',name:'CACCIA VIA',cat:'x'},
+ {id:'chiudi',name:'CHIUDI PORTA',cat:'d'}
 ];
 const MARI_X=['faiscopa','miliaddario','ventippper'];
 const GIO_X=['gommichiddibblu','tannicchiaisess','ncafeee'];
 const REG=ITEMS.slice(0,6).map(i=>i.id);
 const ICON={
+chiudi:'<svg viewBox="0 0 48 48"><rect x="10" y="5" width="24" height="38" rx="2" fill="#a0693c" stroke="#4a2f1a" stroke-width="2.500"/><rect x="14" y="10" width="16" height="12" fill="#cfe9ff" stroke="#4a2f1a" stroke-width="1.500"/><circle cx="29" cy="28" r="2.500" fill="#f2c230"/><path d="M38 20l6 6-6 6M44 26H33" fill="none" stroke="#6b4fa3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 caccia:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#fff" stroke="#d32f2f" stroke-width="5"/><text x="24" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#2b1d14" font-family="Fredoka,sans-serif">18</text><path d="M11 37L37 11" stroke="#d32f2f" stroke-width="5" stroke-linecap="round"/></svg>',
 cambio:'<svg viewBox="0 0 48 48"><rect x="4" y="10" width="30" height="19" rx="2" fill="#7ec27e" stroke="#2f6b2f" stroke-width="2"/><circle cx="19" cy="19.500" r="5.500" fill="#cdeccd" stroke="#2f6b2f" stroke-width="1.500"/><text x="19" y="23" font-size="8" font-weight="700" text-anchor="middle" fill="#2f6b2f" font-family="Fredoka,sans-serif">€</text><circle cx="33" cy="33" r="10" fill="#f2b632" stroke="#a87800" stroke-width="2"/><text x="33" y="37.500" font-size="12" font-weight="700" text-anchor="middle" fill="#a87800" font-family="Fredoka,sans-serif">€</text></svg>',
 faiscopa:'<svg viewBox="0 0 48 48"><g stroke="#2b1d14" stroke-width="1.800"><rect x="6" y="9" width="22" height="31" rx="3" fill="#fff" transform="rotate(-10 17 24)"/><rect x="20" y="8" width="22" height="31" rx="3" fill="#fff" transform="rotate(8 31 24)"/></g><circle cx="31" cy="22" r="6" fill="#f2b632" stroke="#a87800" stroke-width="1.500"/><path d="M13 18l5 14" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -367,6 +397,23 @@ function cicSVG(){
   <path d="M57 60h6M41 59l-4-1M79 59l4-1" stroke="#0a0a0a" stroke-width="2.600" stroke-linecap="round"/>
   <path d="M40 54Q60 50 80 54" stroke="#222" stroke-width="2.200" fill="none" stroke-linecap="round"/></svg>`;
 }
+function robSVG(){
+  const st=[98,108,118,128,138,148].map(y=>`<rect x="35" y="${y}" width="50" height="4" fill="#111"/>`).join('');
+  return `<svg viewBox="0 0 120 240"><ellipse cx="60" cy="232" rx="34" ry="6" fill="rgba(0,0,0,.2)"/>
+  <rect x="43" y="150" width="15" height="74" rx="5" fill="#1b1b1b"/><rect x="62" y="150" width="15" height="74" rx="5" fill="#1b1b1b"/>
+  <ellipse cx="50" cy="228" rx="12" ry="6" fill="#000"/><ellipse cx="70" cy="228" rx="12" ry="6" fill="#000"/>
+  <rect x="20" y="96" width="15" height="58" rx="7" fill="#fff" stroke="#111" stroke-width="1.500"/><rect x="85" y="96" width="15" height="58" rx="7" fill="#fff" stroke="#111" stroke-width="1.500"/>
+  <path d="M20 108h15M20 120h15M20 132h15M85 108h15M85 120h15M85 132h15" stroke="#111" stroke-width="4"/>
+  <circle cx="27" cy="158" r="7.500" fill="#111"/><circle cx="93" cy="158" r="7.500" fill="#111"/>
+  <rect x="33" y="90" width="54" height="68" rx="14" fill="#fff" stroke="#111" stroke-width="1.500"/>${st}
+  <rect x="52" y="80" width="16" height="14" fill="#111"/>
+  <ellipse cx="60" cy="62" rx="22" ry="25" fill="#111"/>
+  <rect x="40" y="55" width="40" height="13" rx="6" fill="#e0b090"/>
+  <circle cx="51" cy="61" r="4" fill="#fff"/><circle cx="69" cy="61" r="4" fill="#fff"/><circle cx="52" cy="62" r="2" fill="#111"/><circle cx="70" cy="62" r="2" fill="#111"/>
+  <path d="M46 54l8 3M74 54l-8 3" stroke="#111" stroke-width="2.500" stroke-linecap="round"/>
+  <path d="M95 156q-10 6-8 20q2 12 14 12q12 0 14-12q2-14-12-18z" fill="#8b5a2b" stroke="#4a2f1a" stroke-width="2"/>
+  <rect x="96" y="150" width="10" height="7" rx="2" fill="#6b4423"/><text x="102" y="180" font-size="15" font-weight="700" text-anchor="middle" fill="#f2c230" font-family="Fredoka,sans-serif">€</text></svg>`;
+}
 function benzSVG(){
   return `<svg viewBox="0 0 120 240"><ellipse cx="60" cy="232" rx="34" ry="6" fill="rgba(0,0,0,.18)"/>
   <rect x="43" y="150" width="16" height="74" rx="5" fill="#7b838d"/><rect x="61" y="150" width="16" height="74" rx="5" fill="#7b838d"/>
@@ -444,31 +491,50 @@ const MALUS=[
 
 const $=id=>document.getElementById(id);
 const lane=$('lane'),shelf=$('shelf'),stage=$('stage'),gio=$('giorgia'),game=$('gwrap');
+$('bdoor').addEventListener('pointerdown',e=>{e.preventDefault();onItem('chiudi')});
 const SLOTS=matchMedia('(max-width:640px)').matches?3:4;
 const slotEls=[];
 for(let i=0;i<SLOTS;i++){const d=document.createElement('div');d.className='slot';lane.appendChild(d);slotEls.push(d)}
 
-const G={running:false,time:TURN,score:0,combo:0,paz:100,cust:[],spawnT:1,mariT:9,sayT:8,gioT:20,gioPending:false,gioActive:false,cool:0,lastG:'',cicActive:false,benzT:24,benzPending:false,benzActive:false,minorT:28,minorPending:false,minorActive:false,mariSeen:false,gioSeen:false,mariPending:false,mariActive:false,
+const G={running:false,time:TURN,score:0,combo:0,paz:100,cust:[],spawnT:1,mariT:9,sayT:8,gioT:20,gioPending:false,gioActive:false,cool:0,lastG:'',cicActive:false,benzT:24,benzPending:false,benzActive:false,minorT:28,minorPending:false,minorActive:false,doorOpen:false,robT:40,robActive:false,turnStartScore:0,mariSeen:false,gioSeen:false,mariPending:false,mariActive:false,
  fx:{chat:0,freeze:0,fog:0,shuffle:0,rush:0,slow:0,police:0},last:0,uid:0,lastMalus:'',served:0,mariServed:0,best:0,order:[],turn:1};
 function ORD(){return ITEMS.map((_,i)=>i).filter(i=>(ITEMS[i].t||1)<=G.turn)}
 try{G.best=+localStorage.getItem('tabMenomatedBest')||0}catch(e){}
 
 /* voce sintetica (compatibile iPhone: sblocco al tocco, voce italiana esplicita, niente cancel immediato) */
-let itVoice=null,spUnlocked=false,voicesLoaded=false;
-function pickVoice(){try{const v=speechSynthesis.getVoices();if(v&&v.length){voicesLoaded=true;itVoice=v.find(x=>/^it[-_]/i.test(x.lang))||null}}catch(e){}}
-try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+let itVoice=null,spUnlocked=false,voicesLoaded=false,spTries=0;
+const isAnd=/android/i.test(navigator.userAgent);
+function pickVoice(){try{const v=speechSynthesis.getVoices();if(v&&v.length){voicesLoaded=true;const it=v.filter(x=>/^it([-_]|$)/i.test(x.lang||''));itVoice=it.find(x=>x.localService)||it[0]||null}}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
+/* Android Chrome: l'elenco voci arriva in ritardo e a volte senza evento */
+const vPoll=setInterval(()=>{pickVoice();if(itVoice||++spTries>20)clearInterval(vPoll)},500);
 function unlockSpeech(){
   if(spUnlocked||!('speechSynthesis' in window))return;
   spUnlocked=true;
-  try{const u=new SpeechSynthesisUtterance('.');u.volume=.01;u.lang='it-IT';speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}
+  try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='it-IT';speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}
 }
-['click','touchend','keydown'].forEach(ev=>document.addEventListener(ev,unlockSpeech,true));
+['pointerdown','click','touchstart','touchend','keydown'].forEach(ev=>document.addEventListener(ev,unlockSpeech,true));
+let lastSay=0;
 function speakIt(text,pitch,rate){
   if(muted||!('speechSynthesis' in window))return;
   try{
     const ss=window.speechSynthesis;
-    const go=()=>{const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';if(!itVoice)pickVoice();if(itVoice)u.voice=itVoice;u.pitch=pitch||1;u.rate=rate||.9;u.volume=1;try{ss.resume()}catch(e){}ss.speak(u)};
-    if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,150)}else go();
+    const say=(useVoice)=>{
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang=isAnd?'it_IT'.replace('_','-'):'it-IT';
+      if(!itVoice)pickVoice();
+      if(useVoice&&itVoice){u.voice=itVoice;u.lang=itVoice.lang.replace('_','-')}
+      u.pitch=pitch||1;u.rate=rate||.9;u.volume=1;
+      let started=false;
+      u.onstart=()=>{started=true};
+      /* se la voce scelta non parte, riprova usando solo la lingua */
+      u.onerror=()=>{if(useVoice&&!started)setTimeout(()=>say(false),80)};
+      if(isAnd&&useVoice)setTimeout(()=>{if(!started&&!ss.speaking){try{ss.cancel()}catch(e){}say(false)}},1200);
+      try{ss.resume()}catch(e){}
+      ss.speak(u);
+    };
+    lastSay=Date.now();
+    if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>say(true),isAnd?250:150)}else say(true);
   }catch(e){}
 }
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
@@ -476,7 +542,7 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 let ac=null,muted=false;
 function beep(f,d,type,v,delay){if(muted||!ac)return;const t=ac.currentTime+(delay||0);const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}
 const sfx={ok(){beep(660,.12,'triangle');beep(990,.16,'triangle',.08,.09)},bad(){beep(130,.25,'sawtooth',.07)},done(){beep(523,.1,'triangle');beep(659,.1,'triangle',.08,.08);beep(784,.18,'triangle',.08,.16)},
- malus(){beep(330,.22,'sawtooth',.06);beep(277,.22,'sawtooth',.06,.2);beep(220,.4,'sawtooth',.06,.4);vib([60,40,60])},angry(){beep(180,.3,'square',.05);vib(80)},siren(){for(let i=0;i<6;i++)beep(i%2?640:880,.25,'sine',.07,i*.25);vib([200,100,200])}};
+ malus(){beep(330,.22,'sawtooth',.06);beep(277,.22,'sawtooth',.06,.2);beep(220,.4,'sawtooth',.06,.4);vib([60,40,60])},angry(){beep(180,.3,'square',.05);vib(80)},creak(){beep(120,.35,'sawtooth',.05);beep(170,.25,'sawtooth',.05,.12)},thud(){beep(90,.15,'square',.08)},siren(){for(let i=0;i<6;i++)beep(i%2?640:880,.25,'sine',.07,i*.25);vib([200,100,200])}};
 $('snd').onclick=()=>{muted=!muted;$('snd').textContent=muted?'🔇':'🔊'};
 
 /* shelf */
@@ -596,6 +662,33 @@ function applyGMalus(c){
   else if(m.id==='haggle'){G.score=Math.max(0,G.score-60);G.combo=0;pop('−60 punti, combo persa',c.el,'bad')}
   else if(m.id==='slow'){G.fx.slow=8;G.cool=0;G.chipNames.slow=m.name}
 }
+function setDoor(open){G.doorOpen=open;const b=$('booth');b.dataset.door=open?'open':'closed';b.querySelector('.bstate').textContent=open?'APERTA!':'CHIUSA'}
+function showBig(text,small){const t=document.createElement('div');t.className='resp'+(small?' small':'');t.textContent=text;$('floats').appendChild(t);setTimeout(()=>t.remove(),2600)}
+function robbersArrive(){
+  G.robActive=true;sfx.angry();
+  const rb=document.createElement('div');rb.className='robbers';
+  rb.innerHTML='<div class="pbub" style="background:#fff0f0;border-color:#111">QUESTA È UNA RAPINA!</div>'+robSVG()+robSVG();
+  stage.appendChild(rb);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>rb.classList.add('in')));
+  setTimeout(()=>resolveRobbery(rb),1700);
+}
+function robbersGone(rb){rb.classList.remove('bump');rb.classList.add('leave');setTimeout(()=>{rb.remove();G.robActive=false;G.robT=35+Math.random()*25},1300)}
+function resolveRobbery(rb){
+  if(!G.running){rb.remove();G.robActive=false;return}
+  if(!G.doorOpen){
+    rb.classList.add('bump');sfx.thud();showBig('RESPONSIBLE');
+    G.score+=50;pop('Porta chiusa! +50',null,'good');
+    setTimeout(()=>robbersGone(rb),1400);
+  }else{
+    showBig('NONRESPONSIBLE',true);
+    const loot=Math.max(0,G.score-G.turnStartScore);
+    G.score-=loot;G.combo=0;
+    G.paz=Math.max(1,Math.round(G.paz/2));
+    pop(loot?`Rubato l'incasso! −${loot}`:'Rubato l\'incasso!',null,'bad');pop('Pazienza dimezzata!',gio,'bad');
+    sfx.siren();rb.classList.add('steal');
+    setTimeout(()=>robbersGone(rb),900);
+  }
+}
 function policeShow(){
   sfx.siren();
   const t=document.createElement('div');t.className='resp';t.textContent='RESPONSIBLE';$('floats').appendChild(t);setTimeout(()=>t.remove(),2600);
@@ -667,6 +760,10 @@ function onItem(id){
   if(!G.running)return;
   if(G.fx.freeze>0){gio.classList.remove('shake');void gio.offsetWidth;gio.classList.add('shake');return}
   if(G.fx.slow>0&&performance.now()<G.cool){gio.classList.remove('shake');void gio.offsetWidth;gio.classList.add('shake');return}
+  if(id==='chiudi'){
+    if(!G.doorOpen){pop('La porta è già chiusa',null,'info');return}
+    setDoor(false);sfx.thud();G.score+=10;pop('Porta chiusa! +10',gio,'good');return;
+  }
   if(id==='caccia'){
     const m=G.cust.find(c=>c.minor&&!c.leaving);
     if(!m){G.combo=0;G.score=Math.max(0,G.score-10);sfx.bad();gio.classList.remove('shake');void gio.offsetWidth;gio.classList.add('shake');pop('Nessun minorenne! −10',null,'bad');return}
@@ -689,7 +786,7 @@ function onItem(id){
   let pts=60+Math.round(40*Math.max(0,c.pat/c.max));
   if(c.mari){pts+=150;G.paz=Math.min(100,G.paz+10);G.mariServed++;pop('Finalmente! +10 pazienza',c.el,'good')}
   else if(c.gio){pts+=120;G.paz=Math.min(100,G.paz+6);pop('Giovanni è soddisfatto! +6 pazienza',c.el,'good')}
-  else if(c.benz){pts+=90;G.paz=Math.min(100,G.paz+3);pop('Cambio fatto! +3 pazienza',c.el,'good')}
+  else if(c.benz){pts+=90;G.paz=Math.min(100,G.paz+3);pop('Cambio fatto! +3 pazienza',c.el,'good');setDoor(true);sfx.creak();pop('La porta si è aperta!',gio,'bad')}
   else if(c.cic){pts+=60;G.paz=Math.min(100,G.paz+3);pop('CICCIOLEOTTA è contento! +3 pazienza',c.el,'good')}
   else G.paz=Math.min(100,G.paz+2);
   pts=Math.round(pts*mult);G.score+=pts;G.combo++;G.served++;sfx.done();
@@ -708,6 +805,7 @@ function update(dt){
   if(G.mariPending){const s=freeSlot();if(s>=0){spawn('mari',s);G.mariPending=false;G.mariActive=true;renderShelf()}}
   if(!G.gioActive&&!G.gioPending){G.gioT-=dt;if(G.gioT<=0)G.gioPending=true}
   if(G.gioPending&&!G.mariPending){const s=freeSlot();if(s>=0){spawn('gio',s);G.gioPending=false;G.gioActive=true}}
+  if(!G.robActive){G.robT-=dt;if(G.robT<=0&&G.time>8)robbersArrive()}
   if(!G.minorActive&&!G.minorPending){G.minorT-=dt;if(G.minorT<=0)G.minorPending=true}
   if(G.minorPending&&!G.mariPending&&!G.gioPending&&!G.benzPending){const s=freeSlot();if(s>=0){spawn('minor',s);G.minorPending=false}}
   if(!G.benzActive&&!G.benzPending){G.benzT-=dt;if(G.benzT<=0)G.benzPending=true}
@@ -733,7 +831,7 @@ function hud(){
   $('hScore').textContent=G.score;
   $('hCombo').textContent='x'+(1+Math.min(G.combo,10)*.1).toFixed(1).replace('.0','');
   const p=$('hPaz');p.style.width=Math.max(0,G.paz)+'%';p.style.background=`hsl(${Math.max(0,G.paz)*1.2},70%,45%)`;
-  shelf.querySelectorAll('.item.m').forEach(e=>e.classList.toggle('alert',G.mariActive));shelf.querySelectorAll('.item.g').forEach(e=>e.classList.toggle('alert',G.gioActive));shelf.querySelectorAll('.item.b').forEach(e=>e.classList.toggle('alert',G.benzActive));shelf.querySelectorAll('.item.x').forEach(e=>e.classList.toggle('alert',G.minorActive));
+  shelf.querySelectorAll('.item.m').forEach(e=>e.classList.toggle('alert',G.mariActive));shelf.querySelectorAll('.item.g').forEach(e=>e.classList.toggle('alert',G.gioActive));shelf.querySelectorAll('.item.b').forEach(e=>e.classList.toggle('alert',G.benzActive));shelf.querySelectorAll('.item.x').forEach(e=>e.classList.toggle('alert',G.minorActive));shelf.querySelectorAll('.item.d').forEach(e=>e.classList.toggle('alert',G.doorOpen));
   $('hTurn').textContent='Turno '+G.turn;
   gio.dataset.mood=(G.fx.freeze>0||G.paz<30)?'stress':(G.paz<65?'neutral':'happy');
   const act=Object.keys(G.fx).filter(k=>G.fx[k]>0).map(k=>`<span class="chip">${G.chipNames[k]} · ${Math.ceil(G.fx[k])}s</span>`).join('');
@@ -755,6 +853,7 @@ function intro(){
   📰 <b>Attenzione a Mariella!</b> Ogni volta che arriva a chiedere un <b>CRUCIJOLLY</b> scatta un <b>malus</b> a sorpresa. Servila in fretta: se aspetta più di <b>5 secondi</b> grida «ZINGARAAAAA!» e tira un <b>calcio</b> a Giorgia (−10 pazienza, −50 punti, Giorgia stordita).</div>
   <div class="rule" style="border-left:5px solid #1d3a8a">🧓 <b>Giovanni</b> (tuta blu, capelli bianchi) vuole <b>NPACHETTISIGARETTI</b> e ha fretta: servilo entro <b>8 secondi</b> o se ne va (−15 pazienza). Anche lui porta un <b>malus</b>! Quando arriva fa «EEEEEEEHHHHHH», se lo lasci andare via esclama «MAAAAACCCCCOOOO».</div>
   <div class="rule" style="border-left:5px solid #d32f2f">🧒 Se arriva un <b>MINORENNE</b> che chiede le sigarette <b>non servirlo</b>: premi <b>CACCIA VIA</b> entro <b>8 secondi</b>. Altrimenti compare «RESPONSIBLE» e arrivano i <b>Carabinieri</b>, che fanno crollare la pazienza di Giorgia.</div>
+  <div class="rule" style="border-left:5px solid #6b4fa3">🚪 Giorgia lavora nel <b>gabbiotto</b>. Quando cambia i soldi a CICCIOCOPPOLA la <b>porta si apre</b>: chiudila subito con <b>CHIUDI PORTA</b> (o toccando la porta). Se entrano i <b>rapinatori</b> a porta aperta rubano l'incasso del turno e dimezzano la pazienza.</div>
   <p>Ogni tanto, a sorpresa, Giorgia perde le staffe: «MA COME SI PERMETTE?».</p>
   <p>Ogni turno dura <b>${TURN} secondi</b>. Se lo superi inizia il turno dopo, con più richieste per tutti.${G.best?`<br>Record: <b>${G.best}</b> punti`:''}</p>
   <button class="btn" id="go">Apri il turno</button>
@@ -764,7 +863,7 @@ function intro(){
     unlockSpeech();pickVoice();
     if(!('speechSynthesis' in window)){$('vstat').textContent='Questo browser non supporta la voce sintetica: resta solo il testo a schermo.';return}
     speakIt('Ma come si permette?',1.35,.95);
-    $('vstat').textContent=itVoice?'Se non senti nulla: alza il volume multimediale del telefono.':'Non trovo una voce italiana. Su iPhone: Impostazioni → Accessibilità → Contenuti letti → Voci → Italiano. Poi riapri il gioco.';
+    $('vstat').textContent=itVoice?'Se non senti nulla: alza il volume multimediale del telefono.':'Non trovo una voce italiana. iPhone: Impostazioni → Accessibilità → Contenuti letti → Voci → Italiano. Android: Impostazioni → Gestione generale → Sintesi vocale (Google) → installa l\'italiano. Poi riapri il gioco.';
   };ov.classList.remove('hide');
 }
 function start(cont){
@@ -772,8 +871,9 @@ function start(cont){
   G.cust.forEach(c=>c.el.remove());
   if(cont){G.turn++;G.paz=Math.min(100,G.paz+40)}
   else{G.turn=1;G.score=0;G.paz=100;G.served=0;G.mariServed=0}
-  Object.assign(G,{running:true,time:TURN,combo:0,cust:[],spawnT:1,mariT:9,sayT:6+Math.random()*8,gioT:18+Math.random()*6,gioPending:false,gioActive:false,cool:0,lastG:'',cicActive:false,benzT:20+Math.random()*10,benzPending:false,benzActive:false,minorT:26+Math.random()*10,minorPending:false,minorActive:false,mariSeen:false,gioSeen:false,mariPending:false,mariActive:false,
+  Object.assign(G,{running:true,time:TURN,combo:0,cust:[],spawnT:1,mariT:9,sayT:6+Math.random()*8,gioT:18+Math.random()*6,gioPending:false,gioActive:false,cool:0,lastG:'',cicActive:false,benzT:20+Math.random()*10,benzPending:false,benzActive:false,minorT:26+Math.random()*10,minorPending:false,minorActive:false,doorOpen:false,robT:30+Math.random()*20,robActive:false,turnStartScore:G.score,mariSeen:false,gioSeen:false,mariPending:false,mariActive:false,
    fx:{chat:0,freeze:0,fog:0,shuffle:0,rush:0,slow:0,police:0},order:ORD(),chipNames:{}});
+  document.querySelectorAll('.robbers').forEach(e=>e.remove());setDoor(false);
   $('floats').innerHTML='';game.classList.remove('fog');gio.classList.remove('frozen');
   renderShelf();hud();ov.classList.add('hide');
   G.last=performance.now();requestAnimationFrame(tick);
@@ -785,6 +885,7 @@ const NEWS={
 };
 function end(survived){
   G.running=false;
+  document.querySelectorAll('.robbers').forEach(e=>e.remove());G.robActive=false;
   Object.keys(G.fx).forEach(k=>{G.fx[k]=0;fxEnd(k)});
   const rec=G.score>G.best;if(rec){G.best=G.score;try{localStorage.setItem('tabMenomatedBest',G.best)}catch(e){}}
   if(survived){
@@ -820,7 +921,10 @@ renderShelf();hud();intro();
  .stage{height:clamp(300px,52vh,470px);border-width:3px;border-radius:16px}
  .sign{width:34px;height:44px;font-size:28px;left:8px;top:8px}
  .wallshelf{height:44px;width:26%;right:8px;top:8px}
- .lane{width:66%}
+ .lane{width:56%}
+ .booth{width:46%}
+ .stage{--cnt:13%;--rx:18%;--rx2:34%}
+ .bdoor,.bglass{border-width:3px}
  .slot{padding-bottom:22px}
  .bubble .say{font-size:9px}
  .bubble{padding:3px 4px 4px;border-width:2px;gap:3px}
@@ -853,6 +957,7 @@ renderShelf();hud();intro();
  .giorgia{width:auto;height:92%;max-width:none}
  .giorgia svg{height:100%;width:auto}
  .counter{height:16%}
+ .stage{--cnt:16%}
  .sign{width:28px;height:36px;font-size:22px}
  .wallshelf{height:34px}
  .tag{bottom:-13px;font-size:9px}
