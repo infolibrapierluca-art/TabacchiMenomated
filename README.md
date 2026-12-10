@@ -56,6 +56,14 @@ Il numero di prodotti **varia a ogni cliente**: i clienti normali chiedono da 1 
 
 Il gioco è pensato anche per il touch: in verticale mostra 3 posti alla cassa, scaffale a 4 colonne con pulsanti grandi, e in orizzontale tutto in una schermata. Quando arrivano Mariella o Giovanni non compaiono messaggi di malus a schermo: restano solo l'effetto, il cartellino con il conto alla rovescia e l'etichetta del malus attivo sotto la scena. Sui telefoni che lo supportano c'è anche una breve vibrazione.
 
+## Pinocchio e Alessio
+
+Sotto la pazienza c'è la **barra PINOCCHIO**: si riempie col passare del tempo (e a ogni cliente servito). Quando è piena Giorgia grida e compare la scritta enorme **PINOCCCCCCCCHIO**; dopo 2 secondi Giorgia sparisce e alla cassa arriva **ALESSIO** (alto e magro, camicia blu scuro, pantaloni neri eleganti, ciuffo triangolare). Dopo 30 secondi Giorgia rientra e gli dà il cambio.
+
+## FLASH
+
+Una volta per turno entra **FLASH** (capelli neri con il gel, orecchino tondo argento, giubbotto di pelle marrone, pantaloni bianchi). All'ingresso il tempo **rallenta** per 10 secondi: nel locale fluttuano a rallentatore prodotti e monete e FLASH non può essere servito. Passati i 10 secondi va servito entro un tempo limite, altrimenti se ne va (−15 pazienza).
+
 ## Il gabbiotto e i rapinatori
 
 Giorgia lavora dentro un gabbiotto con porta. Quando cambia i soldi a CICCIOCOPPOLA la porta si **apre**: va richiusa a mano con il tasto **CHIUDI PORTA** (o toccando la porta). Ogni tanto entrano i **rapinatori**:

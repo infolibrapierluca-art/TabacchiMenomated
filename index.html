@@ -25,6 +25,14 @@ button{font-family:inherit}
 .stat small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a6a45;font-weight:600}
 .stat b{font-size:24px;font-weight:700;line-height:1.1}
 .stat.paz{flex:1;min-width:200px}
+.pbar.pin{height:10px;margin-top:2px}
+.pbar.pin i{background:linear-gradient(90deg,#f4c542,#e8731a,#d62828)}
+.pbar.pin.full{animation:pinblink .35s infinite alternate}
+@keyframes pinblink{to{filter:brightness(1.6)}}
+.giorgia.swapout svg{animation:swapout .35s ease-in forwards}
+.giorgia.swapin svg{animation:swapin .5s ease-out}
+@keyframes swapout{to{transform:translateY(40%) scale(.9);opacity:0}}
+@keyframes swapin{from{transform:translateY(40%) scale(.9);opacity:0}to{transform:none;opacity:1}}
 .pbar{height:16px;background:#e3cfa6;border-radius:99px;overflow:hidden;margin-top:4px}
 .pbar i{display:block;height:100%;width:100%;background:#4caf50;border-radius:99px;transition:width .25s,background .25s}
 .stat.combo b{color:var(--pink)}
@@ -34,7 +42,7 @@ button{font-family:inherit}
   <div class="stat"><small id="hTurn">Turno 1</small><b id="hTime">1:30</b></div>
   <div class="stat"><small>Punti</small><b id="hScore">0</b></div>
   <div class="stat combo"><small>Combo</small><b id="hCombo">x1</b></div>
-  <div class="stat paz"><small>Pazienza di Giorgia</small><div class="pbar"><i id="hPaz"></i></div></div>
+  <div class="stat paz"><small>Pazienza di Giorgia</small><div class="pbar"><i id="hPaz"></i></div><small id="pinL" style="margin-top:4px">Pinocchio 🤥</small><div class="pbar pin"><i id="hPin"></i></div></div>
   <button class="sound" id="snd" title="Audio on/off" aria-label="Audio on/off">🔊</button>
 </header>
 
@@ -55,6 +63,22 @@ button{font-family:inherit}
 .cust.gio .tag{background:#1d3a8a}
 .cust.cic .tag{display:block;background:#5b4a30}
 .cust.benz .tag{display:block;background:#555e68}
+.cust.flash .tag{display:block;background:#0e7ac4}
+.cust.flash.hold .bubble{opacity:.5;filter:grayscale(.6)}
+.cust.flash.hold::after{content:"⏳";position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:22px;animation:hourg 2s linear infinite}
+@keyframes hourg{to{transform:translateX(-50%) rotate(360deg)}}
+.stage.slowmo{filter:saturate(.55) contrast(1.05) hue-rotate(-12deg)}
+.slowfx{position:absolute;inset:0;z-index:7;pointer-events:none;display:none;background:radial-gradient(ellipse at center,rgba(120,180,255,0) 40%,rgba(30,60,140,.45) 100%)}
+.slowmo .slowfx{display:block;animation:slowpulse 2.4s ease-in-out infinite}
+@keyframes slowpulse{50%{opacity:.55}}
+.slowfx b{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:clamp(11px,2.4vw,18px);letter-spacing:.35em;color:#e6f2ff;text-shadow:0 0 10px #4aa3ff;white-space:nowrap}
+.slowfx i{position:absolute;left:-10%;right:-10%;height:2px;background:linear-gradient(90deg,transparent,rgba(190,225,255,.7),transparent);animation:streak 3.2s ease-in-out infinite}
+@keyframes streak{from{transform:translateX(-30%);opacity:0}50%{opacity:1}to{transform:translateX(30%);opacity:0}}
+#sobjs{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.sobj{position:absolute;width:clamp(26px,6vw,46px);opacity:0;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));animation:sfloat var(--d,9s) ease-in-out var(--dl,0s) forwards}
+.sobj svg{width:100%;height:auto;display:block}
+.sobj.eu{font-size:clamp(20px,5vw,34px);font-weight:700;color:#f2c230;text-shadow:0 2px 0 #a87800;width:auto}
+@keyframes sfloat{0%{opacity:0;transform:translate(0,30px) rotate(0) scale(.8)}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(var(--x,20px),-150px) rotate(var(--r,200deg)) scale(1.1)}}
 .cust.benz{cursor:pointer}
 .cust.minor .tag{display:block;background:#d32f2f}
 .cust.minor .bubble{border-color:#d32f2f;background:#fff1f0}
@@ -76,6 +100,7 @@ button{font-family:inherit}
 [data-door=open] .bstate{background:#e53935}
 .item.d{background:#e6e0f5;border-bottom-color:#6b4fa3}
 .item.d.alert{animation:pulse .5s infinite alternate}
+.resp.tiny{font-size:clamp(22px,6.4vw,70px)}
 .resp.small{font-size:clamp(30px,9.2vw,96px)}
 .robbers{position:absolute;left:-30%;bottom:5%;z-index:6;display:flex;gap:6px;align-items:flex-end;transition:left 1.2s ease-out}
 .robbers.in{left:var(--rx,36%)}
@@ -216,6 +241,8 @@ button{font-family:inherit}
     <div class="bdoor" id="bdoor"><i class="bknob"></i><b class="bstate">CHIUSA</b></div>
   </div>
 
+   <div class="slowfx" id="slowfx"><b>⏳ TUTTO RALLENTA… ⏳</b><i style="top:22%"></i><i style="top:48%;animation-delay:.8s"></i><i style="top:70%;animation-delay:1.6s"></i></div>
+   <div id="sobjs"></div>
    <div id="floats"></div>
 </div>
 <div class="chips" id="chips"></div>
@@ -397,6 +424,81 @@ function cicSVG(){
   <path d="M57 60h6M41 59l-4-1M79 59l4-1" stroke="#0a0a0a" stroke-width="2.600" stroke-linecap="round"/>
   <path d="M40 54Q60 50 80 54" stroke="#222" stroke-width="2.200" fill="none" stroke-linecap="round"/></svg>`;
 }
+const GIO_SVG=document.getElementById('giorgia').querySelector('svg').outerHTML;
+const ALE_SVG=`<svg viewBox="0 0 220 280" aria-label="Alessio">
+  <rect x="56" y="205" width="24" height="75" rx="11" fill="#e6bf9e"/><rect x="140" y="205" width="24" height="75" rx="11" fill="#e6bf9e"/>
+  <path d="M46 280V214Q46 170 92 162H128Q174 170 174 214V280Z" fill="#14264f"/>
+  <rect x="42" y="170" width="36" height="52" rx="14" fill="#14264f"/><rect x="142" y="170" width="36" height="52" rx="14" fill="#14264f"/>
+  <path d="M42 214h36M142 214h36" stroke="#0b1633" stroke-width="4" stroke-linecap="round"/>
+  <rect x="99" y="128" width="22" height="40" fill="#e6bf9e"/>
+  <path d="M94 160L110 186L100 162Z" fill="#0b1633"/><path d="M126 160L110 186L120 162Z" fill="#0b1633"/>
+  <path d="M110 184V250" stroke="#0b1633" stroke-width="3"/><circle cx="110" cy="198" r="2.800" fill="#d9e2f5"/><circle cx="110" cy="214" r="2.800" fill="#d9e2f5"/><circle cx="110" cy="230" r="2.800" fill="#d9e2f5"/>
+  <rect x="128" y="204" width="38" height="14" rx="3" fill="#fff"/><text x="147" y="214.5" font-size="7.500" font-weight="700" text-anchor="middle" fill="#14264f" font-family="Fredoka,sans-serif">ALESSIO</text>
+  <ellipse cx="110" cy="92" rx="37" ry="50" fill="#e6bf9e"/>
+  <ellipse cx="73" cy="96" rx="6" ry="9" fill="#d9ae8b"/><ellipse cx="147" cy="96" rx="6" ry="9" fill="#d9ae8b"/>
+  <path d="M73 94Q68 42 110 40Q152 42 147 94Q146 72 134 62Q110 54 86 62Q74 72 73 94Z" fill="#1d1d24" opacity=".8"/>
+  <path d="M73 92Q70 58 88 46L93 66Q81 72 80 98Z" fill="#2b2b33" opacity=".45"/><path d="M147 92Q150 58 132 46L127 66Q139 72 140 98Z" fill="#2b2b33" opacity=".45"/>
+  <path d="M76 84L80 98M144 84L140 98M74 74L79 86M146 74L141 86" stroke="#1c1c22" stroke-width="1.200" opacity=".5"/>
+  <path d="M88 64Q82 38 106 30Q118 6 144 8Q158 16 148 32Q156 48 136 64Q126 50 110 52Q96 52 88 64Z" fill="#0b0b0d"/>
+  <path d="M100 38Q118 22 140 14M96 48Q116 34 146 30" stroke="#3d3d48" stroke-width="2.200" fill="none" stroke-linecap="round"/>
+  <path d="M82 76Q94 70 104 75M118 75Q128 70 140 76" stroke="#111" stroke-width="3.500" fill="none" stroke-linecap="round"/>
+  <ellipse cx="94" cy="92" rx="8" ry="8.500" fill="#fff"/><circle cx="95" cy="93" r="5" fill="#3b2415"/><circle cx="95" cy="93" r="2.500" fill="#000"/>
+  <ellipse cx="126" cy="92" rx="8" ry="8.500" fill="#fff"/><circle cx="127" cy="93" r="5" fill="#3b2415"/><circle cx="127" cy="93" r="2.500" fill="#000"/>
+  <path d="M110 96v16q-4 4-8 2" stroke="#c99a76" stroke-width="2.500" fill="none" stroke-linecap="round"/>
+  <path d="M97 128q13 8 26 0" stroke="#8a4b3a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+function swapCashier(toAle){
+  gio.classList.remove('swapin');gio.classList.add('swapout');
+  setTimeout(()=>{
+    const old=gio.querySelector('svg');old.outerHTML=toAle?ALE_SVG:GIO_SVG;
+    document.querySelector('.plate').textContent=toAle?'ALESSIO':'GIORGIA MENOMATED';
+    gio.classList.remove('swapout');void gio.offsetWidth;gio.classList.add('swapin');
+    if(toAle)gio.dataset.mood='happy';
+  },380);
+}
+function pinocchio(){
+  G.pinoc=true;sfx.angry();vib([120,60,120]);
+  gio.classList.remove('shake');void gio.offsetWidth;gio.classList.add('shake');
+  speakIt('Pinocchio!',1.3,.55);showBig('PINOCCCCCCCCHIO',2);
+  setTimeout(()=>{
+    if(!G.running)return;
+    G.alessio=true;G.alessioT=30;G.pinoc=false;G.pin=0;
+    swapCashier(true);pop('ALESSIO prende la cassa per 30s!',null,'info');
+  },2000);
+}
+function giorgiaBack(){
+  G.alessio=false;swapCashier(false);
+  pop('Giorgia rientra e dà il cambio ad Alessio!',null,'good');sfx.done();
+}
+function resetCashier(){
+  if(gio.querySelector('svg').getAttribute('aria-label')==='Alessio'){gio.querySelector('svg').outerHTML=GIO_SVG;document.querySelector('.plate').textContent='GIORGIA MENOMATED'}
+  gio.classList.remove('swapout','swapin');G.alessio=false;G.pinoc=false;
+}
+function flashSVG(){
+  return `<svg viewBox="0 0 120 240"><ellipse cx="60" cy="232" rx="34" ry="6" fill="rgba(0,0,0,.2)"/>
+  <rect x="42" y="150" width="16" height="74" rx="5" fill="#fafafa" stroke="#cfcfcf" stroke-width="1.500"/><rect x="62" y="150" width="16" height="74" rx="5" fill="#fafafa" stroke="#cfcfcf" stroke-width="1.500"/>
+  <path d="M50 160v50M70 160v50" stroke="#e1e1e1" stroke-width="2"/>
+  <ellipse cx="48" cy="228" rx="13" ry="6.500" fill="#2a2a2a"/><ellipse cx="72" cy="228" rx="13" ry="6.500" fill="#2a2a2a"/>
+  <rect x="19" y="96" width="16" height="58" rx="8" fill="#4a2c1b"/><rect x="85" y="96" width="16" height="58" rx="8" fill="#4a2c1b"/>
+  <path d="M20 128h14M86 128h14" stroke="#33200f" stroke-width="2"/>
+  <circle cx="27" cy="158" r="7" fill="#e8b48f"/><circle cx="93" cy="158" r="7" fill="#e8b48f"/>
+  <rect x="31" y="90" width="58" height="66" rx="14" fill="#4a2c1b"/>
+  <path d="M31 150h58v8H31z" fill="#3a2214"/>
+  <path d="M52 92l8 22 8-22z" fill="#1c1c1c"/>
+  <path d="M60 114v42" stroke="#9a9a9a" stroke-width="2.500"/>
+  <path d="M36 96l12-4 10 24-10-4zM84 96l-12-4-10 24 10-4z" fill="#5d3a26" stroke="#2c180d" stroke-width="1.500"/>
+  <path d="M40 130h12M68 130h12" stroke="#2c180d" stroke-width="3" stroke-linecap="round"/>
+  <rect x="53" y="80" width="14" height="14" fill="#e8b48f"/>
+  <ellipse cx="60" cy="62" rx="22" ry="25" fill="#e8b48f"/>
+  <ellipse cx="38" cy="64" rx="4" ry="6" fill="#dca37c"/><ellipse cx="82" cy="64" rx="4" ry="6" fill="#dca37c"/>
+  <circle cx="37" cy="73" r="3.500" fill="none" stroke="#c9ced6" stroke-width="2.200"/>
+  <path d="M37 40Q60 18 83 40L84 50Q60 34 36 50Z" fill="#0e0e12"/>
+  <path d="M36 48Q60 28 84 48L86 54Q60 36 34 54Z" fill="#0e0e12"/>
+  <path d="M44 34Q58 24 76 32M42 40Q60 28 80 38" stroke="#6b6f7a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="51" cy="64" r="2.800" fill="#222"/><circle cx="69" cy="64" r="2.800" fill="#222"/>
+  <path d="M44 57q7-4 12 0M64 57q5-4 12 0" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M60 66v7" stroke="#c88f66" stroke-width="2" stroke-linecap="round"/>
+  <path d="M52 77q8 5 16 0" stroke="#8a4b3a" stroke-width="2.600" fill="none" stroke-linecap="round"/></svg>`;
+}
 function robSVG(){
   const st=[98,108,118,128,138,148].map(y=>`<rect x="35" y="${y}" width="50" height="4" fill="#111"/>`).join('');
   return `<svg viewBox="0 0 120 240"><ellipse cx="60" cy="232" rx="34" ry="6" fill="rgba(0,0,0,.2)"/>
@@ -496,7 +598,7 @@ const SLOTS=matchMedia('(max-width:640px)').matches?3:4;
 const slotEls=[];
 for(let i=0;i<SLOTS;i++){const d=document.createElement('div');d.className='slot';lane.appendChild(d);slotEls.push(d)}
 
-const G={running:false,time:TURN,score:0,combo:0,paz:100,cust:[],spawnT:1,mariT:9,sayT:8,gioT:20,gioPending:false,gioActive:false,cool:0,lastG:'',cicActive:false,benzT:24,benzPending:false,benzActive:false,minorT:28,minorPending:false,minorActive:false,doorOpen:false,robT:40,robActive:false,turnStartScore:0,mariSeen:false,gioSeen:false,mariPending:false,mariActive:false,
+const G={running:false,time:TURN,score:0,combo:0,paz:100,cust:[],spawnT:1,mariT:9,sayT:8,gioT:20,gioPending:false,gioActive:false,cool:0,lastG:'',cicActive:false,benzT:24,benzPending:false,benzActive:false,minorT:28,minorPending:false,minorActive:false,doorOpen:false,robT:40,robActive:false,flashT:30,flashDone:false,flashPending:false,flashWait:0,pin:0,pinoc:false,alessio:false,alessioT:0,turnStartScore:0,mariSeen:false,gioSeen:false,mariPending:false,mariActive:false,
  fx:{chat:0,freeze:0,fog:0,shuffle:0,rush:0,slow:0,police:0},last:0,uid:0,lastMalus:'',served:0,mariServed:0,best:0,order:[],turn:1};
 function ORD(){return ITEMS.map((_,i)=>i).filter(i=>(ITEMS[i].t||1)<=G.turn)}
 try{G.best=+localStorage.getItem('tabMenomatedBest')||0}catch(e){}
@@ -542,7 +644,7 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 let ac=null,muted=false;
 function beep(f,d,type,v,delay){if(muted||!ac)return;const t=ac.currentTime+(delay||0);const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}
 const sfx={ok(){beep(660,.12,'triangle');beep(990,.16,'triangle',.08,.09)},bad(){beep(130,.25,'sawtooth',.07)},done(){beep(523,.1,'triangle');beep(659,.1,'triangle',.08,.08);beep(784,.18,'triangle',.08,.16)},
- malus(){beep(330,.22,'sawtooth',.06);beep(277,.22,'sawtooth',.06,.2);beep(220,.4,'sawtooth',.06,.4);vib([60,40,60])},angry(){beep(180,.3,'square',.05);vib(80)},creak(){beep(120,.35,'sawtooth',.05);beep(170,.25,'sawtooth',.05,.12)},thud(){beep(90,.15,'square',.08)},siren(){for(let i=0;i<6;i++)beep(i%2?640:880,.25,'sine',.07,i*.25);vib([200,100,200])}};
+ malus(){beep(330,.22,'sawtooth',.06);beep(277,.22,'sawtooth',.06,.2);beep(220,.4,'sawtooth',.06,.4);vib([60,40,60])},angry(){beep(180,.3,'square',.05);vib(80)},slowIn(){beep(700,.5,'sine',.06);beep(350,.8,'sine',.06,.25);beep(160,1.2,'sine',.05,.6)},slowOut(){beep(220,.12,'triangle',.07);beep(880,.25,'triangle',.07,.1)},creak(){beep(120,.35,'sawtooth',.05);beep(170,.25,'sawtooth',.05,.12)},thud(){beep(90,.15,'square',.08)},siren(){for(let i=0;i<6;i++)beep(i%2?640:880,.25,'sine',.07,i*.25);vib([200,100,200])}};
 $('snd').onclick=()=>{muted=!muted;$('snd').textContent=muted?'🔇':'🔊'};
 
 /* shelf */
@@ -580,11 +682,12 @@ function renderBubble(c){c.bub.innerHTML=bubbleHTML(c);c.bar=c.bub.querySelector
 function updBar(c){const p=Math.max(0,c.pat/c.max);c.bar.style.width=(p*100)+'%';c.bub.classList.toggle('low',p<.3)}
 
 function spawn(kind,slot){
-  const mari=kind==='mari',gio=kind==='gio',cic=kind==='cic',benz=kind==='benz',minor=kind==='minor';
-  const el=document.createElement('div');el.className='cust'+(mari?' mari':'')+(gio?' gio':'')+(cic?' cic':'')+(benz?' benz':'')+(minor?' minor':'');
+  const mari=kind==='mari',gio=kind==='gio',cic=kind==='cic',benz=kind==='benz',minor=kind==='minor',flash=kind==='flash';
+  const el=document.createElement('div');el.className='cust'+(flash?' flash hold':'')+(mari?' mari':'')+(gio?' gio':'')+(cic?' cic':'')+(benz?' benz':'')+(minor?' minor':'');
   const elapsed=TURN-G.time;
   let orders;
   if(minor)orders=['bionde'];
+  else if(flash){orders=[rnd(REG)];if(Math.random()<.6)orders.push(rnd(REG))}
   else if(benz)orders=['cambio'];
   else if(mari||gio){
     const X=(mari?MARI_X:GIO_X).slice(0,Math.min(3,G.turn-1));
@@ -604,13 +707,14 @@ function spawn(kind,slot){
     else{const limit=Math.min(4,1+G.turn);const kk=1+Math.floor(Math.random()*limit);while(orders.length<kk)orders.push(rnd(REG))}
   }
   const base=Math.max(7,15-elapsed/15-(G.turn-1)*1.5);
-  const max=mari?22+3*(orders.length-1):gio?8:minor?8:benz?10:base+3.5*(orders.length-1)+(cic?3:0);
-  el.innerHTML=(mari?mariSVG():gio?gioSVG():cic?cicSVG():benz?benzSVG():minor?minorSVG():custSVG())+(mari?'<span class="tag">MARIELLA</span>':gio?'<span class="tag">GIOVANNI · 8s</span>':cic?'<span class="tag">CICCIOLEOTTA</span>':benz?'<span class="tag">CICCIOCOPPOLA</span>':minor?'<span class="tag">MINORENNE · 8s</span>':'');
+  const max=mari?22+3*(orders.length-1):flash?14+3*(orders.length-1):gio?8:minor?8:benz?10:base+3.5*(orders.length-1)+(cic?3:0);
+  el.innerHTML=(mari?mariSVG():gio?gioSVG():flash?flashSVG():cic?cicSVG():benz?benzSVG():minor?minorSVG():custSVG())+(mari?'<span class="tag">MARIELLA</span>':gio?'<span class="tag">GIOVANNI · 8s</span>':cic?'<span class="tag">CICCIOLEOTTA</span>':benz?'<span class="tag">CICCIOCOPPOLA</span>':minor?'<span class="tag">MINORENNE · 8s</span>':flash?'<span class="tag">FLASH</span>':'');
   const bub=document.createElement('div');bub.className='bubble';el.appendChild(bub);
   slotEls[slot].appendChild(el);
-  const c={id:++G.uid,slot,mari,gio,cic,benz,minor,orders,pat:max,max,el,bub,leaving:false,wait:5,kicked:false,tag:el.querySelector('.tag')};
+  const c={id:++G.uid,slot,mari,gio,cic,benz,minor,flash,orders,pat:max,max,el,bub,leaving:false,wait:5,kicked:false,tag:el.querySelector('.tag')};
   G.cust.push(c);renderBubble(c);
   if(minor)G.minorActive=true;
+  if(flash)startSlowmo(c);
   if(benz){
     G.benzActive=true;
     el.addEventListener('pointerdown',e=>{e.preventDefault();onItem('cambio')});
@@ -621,17 +725,41 @@ function spawn(kind,slot){
   if(mari)applyMalus(c);
   if(gio){applyGMalus(c);setTimeout(()=>{if(G.running&&!c.leaving)gShout(c,'EEEEEEEHHHHHH','Eeeeeeehhhhhh')},550)}
 }
+const SLOWF=.18;
+function startSlowmo(c){
+  G.flashWait=10;G.flashDone=true;G.flashPending=false;
+  stage.classList.add('slowmo');sfx.slowIn();vib([30,60,30]);
+  const box=$('sobjs');box.innerHTML='';
+  const keys=Object.keys(ICON).filter(k=>!['chiudi','caccia'].includes(k));
+  for(let i=0;i<18;i++){
+    const d=document.createElement('div');
+    const eu=i%5===0;
+    d.className='sobj'+(eu?' eu':'');
+    d.innerHTML=eu?(i%10===0?'€':'🪙'):ICON[rnd(keys)];
+    d.style.left=(4+Math.random()*88)+'%';d.style.top=(30+Math.random()*50)+'%';
+    d.style.setProperty('--d',(7+Math.random()*3)+'s');d.style.setProperty('--dl',(Math.random()*3.5)+'s');
+    d.style.setProperty('--x',(Math.random()*80-40)+'px');d.style.setProperty('--r',(Math.random()*500-250)+'deg');
+    box.appendChild(d);
+  }
+  setTimeout(()=>{if(G.running&&!c.leaving)gShout(c,'FLAAAASH','Flaaaash','blue',.35)},500);
+}
+function endSlowmo(){
+  stage.classList.remove('slowmo');$('sobjs').innerHTML='';
+  const f=G.cust.find(c=>c.flash);
+  if(f){f.el.classList.remove('hold');if(G.running){sfx.slowOut();pop('FLASH è pronto! Servilo!',f.el,'good')}}
+}
 function removeCust(c){setTimeout(()=>{c.el.remove();G.cust=G.cust.filter(x=>x!==c)},480)}
 function leave(c,happy){
   if(!happy&&c.minor){c.leaving=true;c.el.classList.add('angry');c.bub.style.display='none';G.minorActive=false;G.minorT=25+Math.random()*12;G.combo=0;removeCust(c);policeShow();return}
   if(!happy&&c.gio)gShout(c,'MAAAAACCCCCOOOO','Maaaaacccccoooo');
   c.leaving=true;c.el.classList.add(happy?'happy':'angry');c.bub.style.display='none';
   if(!happy){
-    G.paz-=c.mari?20:c.gio?15:12;G.combo=0;sfx.angry();
-    pop(c.mari?'Mariella sbuffa! −20':c.gio?'Giovanni se ne va! −15':c.cic?'CICCIOLEOTTA se ne va! −12':c.benz?'CICCIOCOPPOLA si arrabbia! −12':'Cliente furioso! −12',c.el,'bad');
+    G.paz-=c.mari?20:(c.gio||c.flash)?15:12;G.combo=0;sfx.angry();
+    pop(c.flash?'FLASH se ne va! −15':c.mari?'Mariella sbuffa! −20':c.gio?'Giovanni se ne va! −15':c.cic?'CICCIOLEOTTA se ne va! −12':c.benz?'CICCIOCOPPOLA si arrabbia! −12':'Cliente furioso! −12',c.el,'bad');
   }
   if(c.mari){G.mariActive=false;G.mariT=10+Math.random()*7}
   if(c.cic)G.cicActive=false;
+  if(c.flash&&G.flashWait>0){G.flashWait=0;endSlowmo()}
   if(c.minor){G.minorActive=false;G.minorT=25+Math.random()*12}
   if(c.benz){G.benzActive=false;G.benzT=25+Math.random()*10}
   if(c.gio){G.gioActive=false;G.gioT=18+Math.random()*12}
@@ -663,7 +791,7 @@ function applyGMalus(c){
   else if(m.id==='slow'){G.fx.slow=8;G.cool=0;G.chipNames.slow=m.name}
 }
 function setDoor(open){G.doorOpen=open;const b=$('booth');b.dataset.door=open?'open':'closed';b.querySelector('.bstate').textContent=open?'APERTA!':'CHIUSA'}
-function showBig(text,small){const t=document.createElement('div');t.className='resp'+(small?' small':'');t.textContent=text;$('floats').appendChild(t);setTimeout(()=>t.remove(),2600)}
+function showBig(text,small){const t=document.createElement('div');t.className='resp'+(small?' small':'')+(small===2?' tiny':'');t.textContent=text;$('floats').appendChild(t);setTimeout(()=>t.remove(),2600)}
 function robbersArrive(){
   G.robActive=true;sfx.angry();
   const rb=document.createElement('div');rb.className='robbers';
@@ -770,7 +898,8 @@ function onItem(id){
     G.score+=100;G.combo++;G.paz=Math.min(100,G.paz+3);sfx.done();pop('Cacciato via! +100',m.el,'good');
     gio.classList.remove('serve');void gio.offsetWidth;gio.classList.add('serve');leave(m,true);return;
   }
-  const cands=G.cust.filter(c=>!c.leaving&&!c.minor&&c.orders.includes(id));
+  if(G.flashWait>0&&G.cust.some(c=>c.flash&&!c.leaving&&c.orders.includes(id))&&!G.cust.some(c=>!c.flash&&!c.leaving&&!c.minor&&c.orders.includes(id))){gio.classList.remove('shake');void gio.offsetWidth;gio.classList.add('shake');pop('FLASH è a rallentatore… aspetta '+Math.ceil(G.flashWait)+'s',null,'info');return}
+  const cands=G.cust.filter(c=>!c.leaving&&!c.minor&&!(c.flash&&G.flashWait>0)&&c.orders.includes(id));
   if(!cands.length&&id==='bionde'){const m=G.cust.find(c=>c.minor&&!c.leaving);if(m){G.score=Math.max(0,G.score-100);G.combo=0;pop('VENDUTO A UN MINORENNE! −100',m.el,'bad');leave(m,true);policeShow();return}}
   if(!cands.length){
     G.combo=0;G.score=Math.max(0,G.score-10);sfx.bad();
@@ -787,15 +916,19 @@ function onItem(id){
   if(c.mari){pts+=150;G.paz=Math.min(100,G.paz+10);G.mariServed++;pop('Finalmente! +10 pazienza',c.el,'good')}
   else if(c.gio){pts+=120;G.paz=Math.min(100,G.paz+6);pop('Giovanni è soddisfatto! +6 pazienza',c.el,'good')}
   else if(c.benz){pts+=90;G.paz=Math.min(100,G.paz+3);pop('Cambio fatto! +3 pazienza',c.el,'good');setDoor(true);sfx.creak();pop('La porta si è aperta!',gio,'bad')}
+  else if(c.flash){pts+=130;G.paz=Math.min(100,G.paz+5);pop('FLASH è soddisfatto! +5 pazienza',c.el,'good')}
   else if(c.cic){pts+=60;G.paz=Math.min(100,G.paz+3);pop('CICCIOLEOTTA è contento! +3 pazienza',c.el,'good')}
   else G.paz=Math.min(100,G.paz+2);
-  pts=Math.round(pts*mult);G.score+=pts;G.combo++;G.served++;sfx.done();
+  pts=Math.round(pts*mult);G.score+=pts;G.combo++;G.served++;if(!G.pinoc&&!G.alessio)G.pin=Math.min(100,G.pin+1.2);sfx.done();
   pop('+'+pts,c.el,'good');
   leave(c,true);
 }
 
 /* loop */
 function update(dt){
+  if(!G.pinoc&&!G.alessio){G.pin=Math.min(100,G.pin+dt*0.95);if(G.pin>=100&&G.time>4)pinocchio()}
+  if(G.alessio){G.alessioT-=dt;if(G.alessioT<=0&&G.running)giorgiaBack()}
+  if(G.flashWait>0){G.flashWait-=dt;dt*=SLOWF;if(G.flashWait<=0){G.flashWait=0;endSlowmo()}}
   G.time-=dt;if(G.time<=0){G.time=0;hud();end(true);return}
   const elapsed=TURN-G.time;
   if(G.fx.police>0){G.paz-=6*dt;if(G.paz<=0){G.paz=0;hud();end(false);return}}
@@ -805,7 +938,9 @@ function update(dt){
   if(G.mariPending){const s=freeSlot();if(s>=0){spawn('mari',s);G.mariPending=false;G.mariActive=true;renderShelf()}}
   if(!G.gioActive&&!G.gioPending){G.gioT-=dt;if(G.gioT<=0)G.gioPending=true}
   if(G.gioPending&&!G.mariPending){const s=freeSlot();if(s>=0){spawn('gio',s);G.gioPending=false;G.gioActive=true}}
-  if(!G.robActive){G.robT-=dt;if(G.robT<=0&&G.time>8)robbersArrive()}
+  if(!G.robActive&&!(G.flashWait>0)){G.robT-=dt;if(G.robT<=0&&G.time>8)robbersArrive()}
+  if(!G.flashDone&&!G.flashPending&&!G.flashWait){G.flashT-=dt;if(G.flashT<=0)G.flashPending=true}
+  if(G.flashPending&&!G.mariPending&&!G.gioPending&&!G.benzPending&&!G.minorPending&&G.time>12){const s=freeSlot();if(s>=0)spawn('flash',s)}
   if(!G.minorActive&&!G.minorPending){G.minorT-=dt;if(G.minorT<=0)G.minorPending=true}
   if(G.minorPending&&!G.mariPending&&!G.gioPending&&!G.benzPending){const s=freeSlot();if(s>=0){spawn('minor',s);G.minorPending=false}}
   if(!G.benzActive&&!G.benzPending){G.benzT-=dt;if(G.benzT<=0)G.benzPending=true}
@@ -817,7 +952,8 @@ function update(dt){
   for(const c of G.cust.slice()){
     if(c.leaving)continue;
     if(c.mari&&!c.kicked){c.wait-=dt;c.tag.textContent='MARIELLA · '+Math.max(0,Math.ceil(c.wait))+'s';if(c.wait<=0)kick(c)}
-    c.pat-=dt*((!c.mari&&G.fx.chat>0)?2.6:1);
+    if(!(c.flash&&G.flashWait>0))c.pat-=dt*((!c.mari&&G.fx.chat>0)?2.6:1);
+    if(c.flash)c.tag.textContent=G.flashWait>0?'FLASH · attendi '+Math.ceil(G.flashWait)+'s':'FLASH · '+Math.max(0,Math.ceil(c.pat))+'s';
     if(c.gio)c.tag.textContent='GIOVANNI · '+Math.max(0,Math.ceil(c.pat))+'s';
     if(c.minor)c.tag.textContent='MINORENNE · '+Math.max(0,Math.ceil(c.pat))+'s';
     updBar(c);
@@ -830,6 +966,8 @@ function hud(){
   $('hTime').textContent=m+':'+String(s).padStart(2,'0');
   $('hScore').textContent=G.score;
   $('hCombo').textContent='x'+(1+Math.min(G.combo,10)*.1).toFixed(1).replace('.0','');
+  const pb=$('hPin');pb.style.width=Math.max(0,G.pin)+'%';pb.parentNode.classList.toggle('full',G.pin>=100||G.pinoc);
+  $('pinL').textContent=G.alessio?'ALESSIO al cassa · '+Math.max(0,Math.ceil(G.alessioT))+'s':'Pinocchio 🤥';
   const p=$('hPaz');p.style.width=Math.max(0,G.paz)+'%';p.style.background=`hsl(${Math.max(0,G.paz)*1.2},70%,45%)`;
   shelf.querySelectorAll('.item.m').forEach(e=>e.classList.toggle('alert',G.mariActive));shelf.querySelectorAll('.item.g').forEach(e=>e.classList.toggle('alert',G.gioActive));shelf.querySelectorAll('.item.b').forEach(e=>e.classList.toggle('alert',G.benzActive));shelf.querySelectorAll('.item.x').forEach(e=>e.classList.toggle('alert',G.minorActive));shelf.querySelectorAll('.item.d').forEach(e=>e.classList.toggle('alert',G.doorOpen));
   $('hTurn').textContent='Turno '+G.turn;
@@ -854,6 +992,8 @@ function intro(){
   <div class="rule" style="border-left:5px solid #1d3a8a">🧓 <b>Giovanni</b> (tuta blu, capelli bianchi) vuole <b>NPACHETTISIGARETTI</b> e ha fretta: servilo entro <b>8 secondi</b> o se ne va (−15 pazienza). Anche lui porta un <b>malus</b>! Quando arriva fa «EEEEEEEHHHHHH», se lo lasci andare via esclama «MAAAAACCCCCOOOO».</div>
   <div class="rule" style="border-left:5px solid #d32f2f">🧒 Se arriva un <b>MINORENNE</b> che chiede le sigarette <b>non servirlo</b>: premi <b>CACCIA VIA</b> entro <b>8 secondi</b>. Altrimenti compare «RESPONSIBLE» e arrivano i <b>Carabinieri</b>, che fanno crollare la pazienza di Giorgia.</div>
   <div class="rule" style="border-left:5px solid #6b4fa3">🚪 Giorgia lavora nel <b>gabbiotto</b>. Quando cambia i soldi a CICCIOCOPPOLA la <b>porta si apre</b>: chiudila subito con <b>CHIUDI PORTA</b> (o toccando la porta). Se entrano i <b>rapinatori</b> a porta aperta rubano l'incasso del turno e dimezzano la pazienza.</div>
+  <div class="rule" style="border-left:5px solid #0e7ac4">⚡ <b>FLASH</b> entra una volta per turno e il tempo <b>rallenta</b>: per 10 secondi non puoi servirlo. Poi sbrigati!</div>
+  <div class="rule" style="border-left:5px solid #e8731a">🤥 Giorgia dice bugie: la <b>barra PINOCCHIO</b> si riempie col tempo. Quando è piena Giorgia sparisce e per 30 secondi alla cassa c'è <b>ALESSIO</b>, poi lei torna.</div>
   <p>Ogni tanto, a sorpresa, Giorgia perde le staffe: «MA COME SI PERMETTE?».</p>
   <p>Ogni turno dura <b>${TURN} secondi</b>. Se lo superi inizia il turno dopo, con più richieste per tutti.${G.best?`<br>Record: <b>${G.best}</b> punti`:''}</p>
   <button class="btn" id="go">Apri il turno</button>
@@ -871,9 +1011,9 @@ function start(cont){
   G.cust.forEach(c=>c.el.remove());
   if(cont){G.turn++;G.paz=Math.min(100,G.paz+40)}
   else{G.turn=1;G.score=0;G.paz=100;G.served=0;G.mariServed=0}
-  Object.assign(G,{running:true,time:TURN,combo:0,cust:[],spawnT:1,mariT:9,sayT:6+Math.random()*8,gioT:18+Math.random()*6,gioPending:false,gioActive:false,cool:0,lastG:'',cicActive:false,benzT:20+Math.random()*10,benzPending:false,benzActive:false,minorT:26+Math.random()*10,minorPending:false,minorActive:false,doorOpen:false,robT:30+Math.random()*20,robActive:false,turnStartScore:G.score,mariSeen:false,gioSeen:false,mariPending:false,mariActive:false,
+  Object.assign(G,{running:true,time:TURN,combo:0,cust:[],spawnT:1,mariT:9,sayT:6+Math.random()*8,gioT:18+Math.random()*6,gioPending:false,gioActive:false,cool:0,lastG:'',cicActive:false,pin:cont?G.pin:0,pinoc:false,alessio:false,alessioT:0,flashT:16+Math.random()*40,flashDone:false,flashPending:false,flashWait:0,benzT:20+Math.random()*10,benzPending:false,benzActive:false,minorT:26+Math.random()*10,minorPending:false,minorActive:false,doorOpen:false,robT:30+Math.random()*20,robActive:false,turnStartScore:G.score,mariSeen:false,gioSeen:false,mariPending:false,mariActive:false,
    fx:{chat:0,freeze:0,fog:0,shuffle:0,rush:0,slow:0,police:0},order:ORD(),chipNames:{}});
-  document.querySelectorAll('.robbers').forEach(e=>e.remove());setDoor(false);
+  resetCashier();document.querySelectorAll('.robbers').forEach(e=>e.remove());setDoor(false);stage.classList.remove('slowmo');$('sobjs').innerHTML='';
   $('floats').innerHTML='';game.classList.remove('fog');gio.classList.remove('frozen');
   renderShelf();hud();ov.classList.add('hide');
   G.last=performance.now();requestAnimationFrame(tick);
@@ -885,7 +1025,7 @@ const NEWS={
 };
 function end(survived){
   G.running=false;
-  document.querySelectorAll('.robbers').forEach(e=>e.remove());G.robActive=false;
+  document.querySelectorAll('.robbers').forEach(e=>e.remove());G.robActive=false;resetCashier();G.flashWait=0;stage.classList.remove('slowmo');$('sobjs').innerHTML='';
   Object.keys(G.fx).forEach(k=>{G.fx[k]=0;fxEnd(k)});
   const rec=G.score>G.best;if(rec){G.best=G.score;try{localStorage.setItem('tabMenomatedBest',G.best)}catch(e){}}
   if(survived){
