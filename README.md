@@ -56,13 +56,17 @@ Il numero di prodotti **varia a ogni cliente**: i clienti normali chiedono da 1 
 
 Il gioco è pensato anche per il touch: in verticale mostra 3 posti alla cassa, scaffale a 4 colonne con pulsanti grandi, e in orizzontale tutto in una schermata. Quando arrivano Mariella o Giovanni non compaiono messaggi di malus a schermo: restano solo l'effetto, il cartellino con il conto alla rovescia e l'etichetta del malus attivo sotto la scena. Sui telefoni che lo supportano c'è anche una breve vibrazione.
 
+## Statistiche di fine turno
+
+Alla fine di ogni turno (e a fine partita) compaiono le statistiche: punti del turno, clienti serviti e persi, combo massimo, pazienza finale, prodotto più venduto, Mariella e Giovanni serviti, minorenni cacciati, rapine evitate o subite, malus, errori alla cassa e totali di partita.
+
 ## Pinocchio e Alessio
 
 Sotto la pazienza c'è la **barra PINOCCHIO**: si riempie col passare del tempo (e a ogni cliente servito). Quando è piena Giorgia grida e compare la scritta enorme **PINOCCCCCCCCHIO**; dopo 2 secondi Giorgia sparisce e alla cassa arriva **ALESSIO** (alto e magro, camicia blu scuro, pantaloni neri eleganti, ciuffo triangolare). Dopo 30 secondi Giorgia rientra e gli dà il cambio.
 
 ## FLASH
 
-Una volta per turno entra **FLASH** (capelli neri con il gel, orecchino tondo argento, giubbotto di pelle marrone, pantaloni bianchi). All'ingresso il tempo **rallenta** per 10 secondi: nel locale fluttuano a rallentatore prodotti e monete e FLASH non può essere servito. Passati i 10 secondi va servito entro un tempo limite, altrimenti se ne va (−15 pazienza).
+Una volta per turno entra **FLASH** (capelli neri con il gel, orecchino tondo argento, giubbotto di pelle marrone, pantaloni bianchi) a velocità supersonica: scia, tagli d aria e onda d urto. All ingresso il tempo **rallenta** per 10 secondi: nel locale fluttuano a rallentatore prodotti e monete e FLASH non può essere servito. Passati i 10 secondi va servito entro un tempo limite, altrimenti se ne va (−15 pazienza).
 
 ## Il gabbiotto e i rapinatori
 
@@ -70,6 +74,21 @@ Giorgia lavora dentro un gabbiotto con porta. Quando cambia i soldi a CICCIOCOPP
 
 - porta chiusa: se ne vanno a mani vuote, compare **RESPONSIBLE** (+50 punti);
 - porta aperta: compare **NONRESPONSIBLE**, rubano l'incasso del turno e la pazienza di Giorgia si dimezza.
+
+## Santo e la schedina del Lotto
+
+Una volta per turno, a sorpresa, entra **SANTO** (capelli grigi, maglione grigio, jeans blu) e pronuncia **3 numeri da 1 a 90**. Tutto si ferma, ma Giorgia ha solo **30 secondi** per digitarli sul **tablet** (tabella con i numeri da 1 a 90) e premere **STAMPA**. Esce una schedina arancione chiaro con cornice bianca e il titolo «10 e Lotto» con i numeri giocati. Se il tempo scade, Santo se ne va arrabbiato.
+
+- giocata giusta: **+150** punti e +6 pazienza;
+- numeri sbagliati o tempo scaduto: **−80** punti, Santo se ne va arrabbiato (−12 pazienza).
+
+## Il televisore del Lotto
+
+Sulla parete c'è un televisore che mostra la tabella di tutti e **90 i numeri** del Lotto. Ciclicamente estrae **20 numeri** (in giallo) e poi **15 numeri Extra** (in rosso), accendendoli uno alla volta. È solo scenografia e rallenta quando entra FLASH.
+
+## Musica
+
+Sottofondo in stile platform (brano originale, incorporato nel file): parte con il turno e si ferma a fine turno. Il pulsante 🎵 in alto la accende o la spegne e il gioco ricorda la scelta. Quando entra FLASH la musica rallenta insieme al tempo.
 
 ## Voce sintetica
 
@@ -83,8 +102,8 @@ Le frasi urlate dai personaggi usano la sintesi vocale del browser (Web Speech A
 Basta aprire `index.html` nel browser. Nessuna installazione.
 
 ```bash
-git clone https://github.com/<tuo-utente>/tabaccheria-menomated.git
-cd tabaccheria-menomated
+git clone https://github.com/infolibrapierluca-art/TabacchiMenomated.git
+cd TabacchiMenomated
 open index.html   # su Linux: xdg-open index.html
 ```
 
@@ -93,11 +112,11 @@ open index.html   # su Linux: xdg-open index.html
 1. Carica il repository su GitHub.
 2. Vai in **Settings → Pages**.
 3. In *Build and deployment* scegli **Deploy from a branch**, branch `main`, cartella `/ (root)`.
-4. Dopo un minuto il gioco sarà online su `https://<tuo-utente>.github.io/tabaccheria-menomated/`.
+4. Dopo un minuto il gioco sarà online su `https://infolibrapierluca-art.github.io/TabacchiMenomated/`.
 
 ## Note tecniche
 
-- Un unico file, grafica interamente in SVG inline, audio generato con Web Audio API.
+- Un unico file (circa 650 KB): grafica interamente in SVG inline, effetti sonori generati con Web Audio API, musica di sottofondo (brano originale) incorporata in MP3.
 - L'unica risorsa esterna è il font Fredoka da Google Fonts; offline si usa un font di sistema.
 
 ## Licenza
