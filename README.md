@@ -101,9 +101,14 @@ Le banconote del gioco sono disegni stilizzati e portano la scritta «FAC-SIMILE
 
 Sottofondo in stile platform (brano originale, incorporato nel file): parte con il turno e si ferma a fine turno. Il pulsante 🎵 in alto la accende o la spegne e il gioco ricorda la scelta. Quando entra FLASH la musica rallenta insieme al tempo.
 
-### Volume
+### Volume e voci
 
 Il pulsante **🎚️** nella barra in alto (e nella schermata iniziale) apre il pannello del volume: due slider, con tasti + e −, per la **musica** e per la **voce** dei personaggi (da 0 a 100, salvati sul dispositivo). Mentre parla un personaggio la musica si abbassa un po'. Il pulsante **🎵** accende e spegne la musica; in apertura c'è anche «Prova la musica» per controllare che suoni.
+
+Le voci dei personaggi esistono in due versioni, selezionabili nel pannello del volume:
+
+- **voce registrata** (predefinita su Android): 105 battute pre-registrate e incorporate nel gioco (frasi dei personaggi e numeri del Lotto da 1 a 90), generate con un sintetizzatore italiano aperto (Kokoro, licenza Apache 2.0). Funzionano anche dove il telefono non ha una voce italiana, per esempio nelle app che incorporano le pagine web;
+- **voce del telefono** (predefinita su iPhone e computer): la sintesi vocale del dispositivo.
 
 ## Voce sintetica
 
