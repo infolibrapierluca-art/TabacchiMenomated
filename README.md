@@ -86,9 +86,24 @@ Una volta per turno, a sorpresa, entra **SANTO** (capelli grigi, maglione grigio
 
 Sulla parete c'è un televisore che mostra la tabella di tutti e **90 i numeri** del Lotto. Ciclicamente estrae **20 numeri** (in giallo) e poi **15 numeri Extra** (in rosso), accendendoli uno alla volta. È solo scenografia e rallenta quando entra FLASH.
 
+## Il minigioco CAMBIA BANCONOTE
+
+Ogni tanto, una volta per turno, entra **ZU TURI** (coppola nera, baffi bianchi, gilet marrone). Appena entra grida «EHI, GIOGGINA!», tutto si ferma e si apre da solo la cassa, senza bisogno di toccarlo:
+
+- il cliente entra con una banconota da **50 o 100 €** (disegnata sul modello di quelle dell'euro: colori e dimensioni dei tagli, stelle, finestra, ponte, banda olografica) e chiede il cambio con una di queste frasi, scelta a caso: «MI CANCI I SODDI PPA BINZINA?», «GIOGGINA, MI CANCI I SODDI», «PRINCIPESSA MI SCANCI I SODDI?», «MENOMATA AIUTITI CANCIMI I SODDI». Un fumetto mostra anche i tagli richiesti (per esempio 3 da 10 e 1 da 20);
+- la banconota compare grande al centro: toccandola, una mano di Giorgia la afferra e la porta in cassa;
+- dalla **cassa** (tagli da 5, 10, 20 e 50 €, con scorta limitata) si toccano le banconote da mettere sul **banco**; toccando una banconota sul banco si rimette a posto;
+- si preme **CONSEGNA IL CAMBIO** entro **32 secondi**. Cambio giusto: **+150** più bonus velocità (moltiplicato dalla combo) e +3 pazienza; sbagliato o tempo scaduto: **−60** e il cliente se ne va arrabbiato (−12 pazienza).
+
+Le banconote del gioco sono disegni stilizzati e portano la scritta «FAC-SIMILE · SOLO GIOCO».
+
 ## Musica
 
 Sottofondo in stile platform (brano originale, incorporato nel file): parte con il turno e si ferma a fine turno. Il pulsante 🎵 in alto la accende o la spegne e il gioco ricorda la scelta. Quando entra FLASH la musica rallenta insieme al tempo.
+
+### Volume
+
+Il pulsante **🎚️** nella barra in alto (e nella schermata iniziale) apre il pannello del volume: due slider, con tasti + e −, per la **musica** e per la **voce** dei personaggi (da 0 a 100, salvati sul dispositivo). Mentre parla un personaggio la musica si abbassa un po'. Il pulsante **🎵** accende e spegne la musica; in apertura c'è anche «Prova la musica» per controllare che suoni.
 
 ## Voce sintetica
 
