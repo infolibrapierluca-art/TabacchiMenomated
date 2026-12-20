@@ -105,6 +105,10 @@ Sottofondo in stile platform (brano originale, incorporato nel file): parte con 
 
 Ogni volta che serve correttamente **Mariella 3 volte** (il contatore resta tra un turno e l'altro e si vede sul tasto, «CICLO 2/3») si accende il tasto rosso **CICLO** (anche tasto **C** sulla tastiera). Premendolo il gioco si ferma e Giorgia Menomated diventa furiosa: trema, ha la faccia arrabbiata, grida quattro frasi e insulta ogni cliente con scritte che compaiono sopra di loro. Poi esplodono tutti i personaggi sullo schermo (clienti, ladri, carabinieri) e la barra della pazienza torna al massimo. Il tasto si ricarica dopo altri 3 Mariella.
 
+### KILL BILL
+
+Quando c'è **Alessio** alla cassa (dopo la barra Pinocchio) il tasto CICLO si trasforma in **🗡️ KILL BILL** (anche tasto **K**), con lo stesso contatore del CICLO: si attiva dopo 3 Mariella servite e, una volta usato, si azzera e va ricaricato con altre 3. Premendolo Alessio va su tutte le furie e insulta i clienti; poi esce dalla cassa con una katana, taglia a fette uno per uno clienti, ladri e carabinieri presenti (schizzi e pozze di sangue in stile cartoon, i personaggi si dividono in strisce che cadono) e torna al suo posto. La barra della pazienza torna al massimo.
+
 ### Volume e voci
 
 Il pulsante **🎚️** nella barra in alto (e nella schermata iniziale) apre il pannello del volume: due slider, con tasti + e −, per la **musica** e per la **voce** dei personaggi (da 0 a 100, salvati sul dispositivo). Mentre parla un personaggio la musica si abbassa un po'. Il pulsante **🎵** accende e spegne la musica; in apertura c'è anche «Prova la musica» per controllare che suoni.
