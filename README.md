@@ -101,6 +101,10 @@ Le banconote del gioco sono disegni stilizzati e portano la scritta «FAC-SIMILE
 
 Sottofondo in stile platform (brano originale, incorporato nel file): parte con il turno e si ferma a fine turno. Il pulsante 🎵 in alto la accende o la spegne e il gioco ricorda la scelta. Quando entra FLASH la musica rallenta insieme al tempo.
 
+### Il tasto CICLO
+
+Ogni volta che serve correttamente **Mariella 3 volte** (il contatore resta tra un turno e l'altro e si vede sul tasto, «CICLO 2/3») si accende il tasto rosso **CICLO** (anche tasto **C** sulla tastiera). Premendolo il gioco si ferma e Giorgia Menomated diventa furiosa: trema, ha la faccia arrabbiata, grida quattro frasi e insulta ogni cliente con scritte che compaiono sopra di loro. Poi esplodono tutti i personaggi sullo schermo (clienti, ladri, carabinieri) e la barra della pazienza torna al massimo. Il tasto si ricarica dopo altri 3 Mariella.
+
 ### Volume e voci
 
 Il pulsante **🎚️** nella barra in alto (e nella schermata iniziale) apre il pannello del volume: due slider, con tasti + e −, per la **musica** e per la **voce** dei personaggi (da 0 a 100, salvati sul dispositivo). Mentre parla un personaggio la musica si abbassa un po'. Il pulsante **🎵** accende e spegne la musica; in apertura c'è anche «Prova la musica» per controllare che suoni.
