@@ -27,7 +27,7 @@ button{font-family:inherit}
 .stats div.good b{color:#1b8a3a}.stats div.bad b{color:#c0392b}
 .tot{font-size:13px;color:#8a6a45;margin:4px 0 10px}
 .pbar.pin{height:10px;margin-top:2px}
-.pbar.pin i{background:linear-gradient(90deg,#f4c542,#e8731a,#d62828)}
+.pbar.pin i{transition:width .25s;background:linear-gradient(90deg,#f4c542,#e8731a,#d62828)}
 .pbar.pin.full{animation:pinblink .35s infinite alternate}
 @keyframes pinblink{to{filter:brightness(1.6)}}
 .giorgia.swapout svg{animation:swapout .35s ease-in forwards}
@@ -945,7 +945,8 @@ const MALUS=[
 const $=id=>document.getElementById(id);
 /* scrivono nel DOM solo se il valore è cambiato: il ciclo di gioco passa di qui a ogni fotogramma */
 const setText=(el,v)=>{v=String(v);if(el.textContent!==v)el.textContent=v};
-const setBar=(el,pct)=>{const v=Math.round(Math.max(0,Math.min(100,pct))*4)/4;if(el._pct!==v){el._pct=v;el.style.transform=`translateX(${v-100}%)`}};
+/* asWidth: per la barra Pinocchio, la cui sfumatura deve adattarsi alla parte piena */
+const setBar=(el,pct,asWidth)=>{const v=Math.round(Math.max(0,Math.min(100,pct))*4)/4;if(el._pct!==v){el._pct=v;if(asWidth)el.style.width=v+'%';else el.style.transform=`translateX(${v-100}%)`}};
 /* fa ripartire da capo un'animazione CSS */
 const replay=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)};
 const b64buf=b64=>{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer};
@@ -1956,7 +1957,7 @@ function hud(){
   setText(H.score,G.score);
   setText(H.combo,'x'+(1+Math.min(G.combo,10)*.1).toFixed(1).replace('.0',''));
   if(G.combo>(G.st.maxCombo||0))G.st.maxCombo=G.combo;
-  setBar(H.pin,G.pin);H.pin.parentNode.classList.toggle('full',G.pin>=100||G.pinoc);
+  setBar(H.pin,G.pin,true);H.pin.parentNode.classList.toggle('full',G.pin>=100||G.pinoc);
   setText(H.pinL,G.alessio?'ALESSIO al cassa · '+Math.max(0,Math.ceil(G.alessioT))+'s':'Pinocchio 🤥');
   setBar(H.paz,G.paz);
   const hue=Math.round(Math.max(0,G.paz)*1.2);if(hue!==pazHue){pazHue=hue;H.paz.style.background=`hsl(${hue},70%,45%)`}
