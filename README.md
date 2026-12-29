@@ -144,7 +144,8 @@ open index.html   # su Linux: xdg-open index.html
 
 ## Note tecniche
 
-- Un unico file (circa 650 KB): grafica interamente in SVG inline, effetti sonori generati con Web Audio API, musica di sottofondo (brano originale) incorporata in MP3.
+- Un unico file (circa 1,4 MB, di cui 1,2 di audio): grafica interamente in SVG inline, effetti sonori generati con Web Audio API, musica di sottofondo (brano originale) e voci registrate incorporate in MP3.
+- I dati audio in base64 stanno in fondo al file, dopo lo script del gioco: la schermata iniziale è pronta prima che siano scaricati.
 - L'unica risorsa esterna è il font Fredoka da Google Fonts; offline si usa un font di sistema.
 
 ## Licenza
